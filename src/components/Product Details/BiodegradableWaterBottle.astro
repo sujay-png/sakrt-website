@@ -1,7 +1,18 @@
 ---
 // src/components/Product Details/BiodegradableWaterBottle.astro
-import productImg from '../../images/biodegradable_water.png';
+import productImg from '../../images/water-bottle-main.webp';
+import subImg1 from '../../images/water-bottle-sub1.webp';
+import subImg2 from '../../images/water-bottle-sub2.webp';
+import subImg3 from '../../images/water-bottle-sub3.webp';
+import subImg4 from '../../images/water-bottle-sub4.webp';
 import GenericProductDetail from './GenericProductDetail.astro';
+
+const subImages = [
+  typeof subImg1 === 'string' ? subImg1 : subImg1.src,
+  typeof subImg2 === 'string' ? subImg2 : subImg2.src,
+  typeof subImg3 === 'string' ? subImg3 : subImg3.src,
+  typeof subImg4 === 'string' ? subImg4 : subImg4.src,
+];
 
 const relatedProducts = [
   { name: "Compostable Wrapping Film", slug: "compostable-wrapping-film", category: "compostable-films", image: "/compostable-films/imgi_4_compostable-strecth-films.webp" },
@@ -84,6 +95,7 @@ const productData = {
 <GenericProductDetail
   productName={productData.name}
   productImage={typeof productImg === 'string' ? productImg : productImg.src}
+  subImages={subImages}
   relatedProducts={relatedProducts}
   productData={productData}
 />

@@ -52,8 +52,13 @@ export const tablewareProducts = [
     name: "Compostable Round Cup",
     slug: "compostable-round-cup",
     category: "food-packaging-boxes",
-    image:
-      "/tableware/imgi_5_biodegradable-bags-compostable-products-eco-products.webp",
+    image: "/tableware/disposable-cup-main.webp",
+    subImages: [
+      "/tableware/disposable-cup-sub1.webp",
+      "/tableware/disposable-cup-sub2.webp",
+      "/tableware/disposable-cup-sub3.webp",
+      "/tableware/disposable-cup-sub4.webp",
+    ],
     longTitle: "Disposable Cups, Eco-Friendly Beverage Solutions",
     aboutTitle: "About This Item",
     aboutBullets: [
@@ -98,8 +103,13 @@ export const tablewareProducts = [
     name: "Compostable Bowl",
     slug: "compostable-bowl",
     category: "food-packaging-boxes",
-    image:
-      "/tableware/imgi_6_biodegradable-bags-compostable-products-eco-product.webp",
+    image: "/tableware/disposable-bowl-main.webp",
+    subImages: [
+      "/tableware/disposable-bowl-sub1.webp",
+      "/tableware/disposable-bowl-sub2.webp",
+      "/tableware/disposable-bowl-sub3.webp",
+      "/tableware/disposable-bowl-sub4.webp",
+    ],
     longTitle: "Eco Friendly Disposable Bowls For Plastic-Free Dining",
     aboutTitle: "About This Product",
     aboutBullets: [
@@ -189,7 +199,12 @@ export const tablewareProducts = [
     name: "Compostable Drinking Straws",
     slug: "compostable-drinking-straws",
     category: "food-packaging-boxes",
-    image: "/tableware/drinking-straws.jpg",
+    image: "/tableware/eco-straw-main.webp",
+    subImages: [
+      "/tableware/eco-straw-sub1.webp",
+      "/tableware/eco-straw-sub2.webp",
+      "/tableware/eco-straw-sub3.webp",
+    ],
     longTitle: "Eco Friendly Straws",
     aboutTitle: "About This Item",
     aboutBullets: [
@@ -272,15 +287,24 @@ export const tablewareProducts = [
     name: "Compostable Cutleries",
     slug: "compostable-cutleries",
     category: "food-packaging-boxes",
-    image:
-      "/tableware/imgi_10_biodegradable-bags-compostable-products-eco-product.-2.webp",
+    image: "/tableware/biodegradable-spoon-main.webp",
+    subImages: [
+      "/tableware/biodegradable-spoon-sub1.webp",
+      "/tableware/biodegradable-spoon-sub2.webp",
+      "/tableware/biodegradable-spoon-sub3.webp",
+    ],
   },
   {
-    name: "Compostable Packaging",
+    name: "Compostable Food Container",
     slug: "compostable-packaging",
     category: "food-packaging-boxes",
-    image:
-      "/tableware/imgi_11_biodegradable-bags-compostable-products-ecofriendly-bags-2.webp",
+    image: "/tableware/food-container-main.webp",
+    subImages: [
+      "/tableware/food-container-sub1.webp",
+      "/tableware/food-container-sub2.webp",
+      "/tableware/food-container-sub3.webp",
+      "/tableware/food-container-sub4.webp",
+    ],
     longTitle:
       "Eco-Friendly Compostable Food Packaging Containers for Safe Sustainable Food Storage",
     aboutTitle: "About This Item",

@@ -6,6 +6,7 @@ import ModernFAQ from '../Shared/ModernFAQ.astro';
 
 export interface ProductData {
   longTitle?: string;
+  subImages?: string[];
   aboutTitle?: string;
   aboutBullets?: string[];
   specificationsTitle?: string;
@@ -25,6 +26,7 @@ export interface ProductData {
 export interface Props {
   productName?: string;
   productImage?: string;
+  subImages?: string[];
   relatedProducts?: any[];
   productData?: ProductData | Record<string, any>;
   accordionPlacement?: 'right' | 'bottom';
@@ -35,11 +37,16 @@ export interface Props {
 const { 
   productName = "Compostable Product",
   productImage = "",
+  subImages = Astro.props.productData?.subImages || [],
   relatedProducts = [],
   productData = {},
   accordionPlacement = "right",
   faqs = productData?.faqs || []
 } = Astro.props;
+
+const galleryImages = subImages.length > 0
+  ? [productImage, ...subImages].filter(Boolean)
+  : [];
 
 const accordionOnRight = accordionPlacement === "right";
 
@@ -114,8 +121,23 @@ const accordionItems = Astro.props.accordionItems || [
     <div class={`top-section ${accordionOnRight ? 'accordion-on-right' : ''}`}>
       <div class="image-column">
         <div class="image-wrapper">
-          <img src={productImage} alt={productName} class="main-image" />
+          <img src={productImage} alt={productName} class="main-image" id="productMainImage" />
         </div>
+        {galleryImages.length > 1 && (
+          <div class="thumbnail-strip" role="list" aria-label={`${productName} gallery`}>
+            {galleryImages.map((imgSrc, idx) => (
+              <button
+                type="button"
+                class={`thumbnail-btn ${idx === 0 ? 'active' : ''}`}
+                data-image={imgSrc}
+                aria-label={`View ${productName} image ${idx + 1}`}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+              >
+                <img src={imgSrc} alt={`${productName} view ${idx + 1}`} loading="lazy" />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
       
       <div class="info-column">
@@ -357,7 +379,8 @@ const accordionItems = Astro.props.accordionItems || [
   .image-column {
     width: 100%;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
   }
 
   .info-column {
@@ -415,7 +438,8 @@ const accordionItems = Astro.props.accordionItems || [
     align-self: auto;
     width: 100%;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
   }
 
   .top-section.accordion-on-right .info-column {
@@ -1075,4 +1099,88 @@ const accordionItems = Astro.props.accordionItems || [
     max-width: 700px;
     margin: 0 auto;
   }
+
+  /* Subimage Thumbnail Gallery */
+  .thumbnail-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .thumbnail-btn {
+    width: 76px;
+    height: 76px;
+    padding: 0;
+    border: 2px solid #e5e2d9;
+    border-radius: 12px;
+    background-color: #ffffff;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .thumbnail-btn:hover {
+    border-color: #124022;
+    transform: translateY(-1px);
+  }
+
+  .thumbnail-btn.active {
+    border-color: #124022;
+    box-shadow: 0 0 0 1px #124022;
+  }
+
+  .thumbnail-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (min-width: 1025px) {
+    .top-section.accordion-on-right .thumbnail-strip {
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .thumbnail-strip {
+      gap: 0.5rem;
+    }
+
+    .thumbnail-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+    }
+  }
 </style>
+
+<script>
+  function initProductGallery() {
+    const mainImg = document.getElementById('productMainImage') as HTMLImageElement | null;
+    const thumbBtns = document.querySelectorAll<HTMLButtonElement>('.thumbnail-btn');
+    if (!mainImg || thumbBtns.length === 0) return;
+
+    thumbBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextSrc = btn.dataset.image;
+        if (!nextSrc) return;
+        mainImg.src = nextSrc;
+
+        thumbBtns.forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle('active', isActive);
+          b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+      });
+    });
+  }
+
+  initProductGallery();
+  document.addEventListener('astro:page-load', initProductGallery);
+</script>

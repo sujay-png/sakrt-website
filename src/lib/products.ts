@@ -128,7 +128,9 @@ export const officialProductSlugMap: Record<string, string> = {
   "meal plates": "meal-plates",
   "compostable compartment plate": "meal-plates",
 
-  // 15. Compostable packaging -> food-container-box
+  // 15. Compostable food container -> food-container-box
+  "compostable-food-container": "food-container-box",
+  "compostable food container": "food-container-box",
   "compostable-packaging": "food-container-box",
   "food-container-box": "food-container-box",
   "food-containers": "food-container-box",
