@@ -245,7 +245,7 @@ const formatDate = (dateString: string) => {
 
   .journal-date {
     font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 1.5px;
     color: #5c6b62;
     text-transform: uppercase;
@@ -306,13 +306,14 @@ font-family: var(--font-serif);
   .journal-section .journal-read-more {
     display: inline-flex;
     align-self: flex-start;
-    align-items: baseline;
-    gap: 3px;
+    align-items: center;
+    gap: 4px;
     margin-top: auto;
-    padding-top: 12px;
+    min-height: 44px;
+    padding: 8px 0;
     color: var(--dark-green);
     font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
-    font-size: 10px;
+    font-size: 13px;
     font-weight: 600;
     text-decoration: none;
   }

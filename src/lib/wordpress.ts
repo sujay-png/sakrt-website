@@ -6,9 +6,17 @@ interface WPGraphQLParams {
   variables?: object;
 }
 
+const wpCache = new Map<string, { data: any; expiresAt: number }>();
+const WP_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
+
 // 1. THE CORE FETCHER
 export async function wpquery({ query, variables = {} }: WPGraphQLParams) {
   const wpUrl = "https://dashboard.sakrt.in/graphql";
+  const cacheKey = JSON.stringify({ query, variables });
+  const cached = wpCache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) {
+    return cached.data;
+  }
 
   try {
     const response = await fetch(wpUrl, {
@@ -16,8 +24,7 @@ export async function wpquery({ query, variables = {} }: WPGraphQLParams) {
       headers: {
         "Content-Type": "application/json",
       },
-      // BYPASS CACHE: This ensures new posts appear immediately
-      cache: "no-store",
+      signal: AbortSignal.timeout(4000),
       body: JSON.stringify({
         query,
         variables,
@@ -26,20 +33,21 @@ export async function wpquery({ query, variables = {} }: WPGraphQLParams) {
 
     if (!response.ok) {
       console.error("[GraphQL Network Error]:", await response.text());
-      return { posts: { nodes: [], pageInfo: { hasNextPage: false, endCursor: null } } };
+      return cached ? cached.data : { posts: { nodes: [], pageInfo: { hasNextPage: false, endCursor: null } } };
     }
 
     const json = await response.json();
     
     if (json.errors) {
       console.error("[GraphQL Errors]:", json.errors);
-      return { posts: { nodes: [], pageInfo: { hasNextPage: false, endCursor: null } } };
+      return cached ? cached.data : { posts: { nodes: [], pageInfo: { hasNextPage: false, endCursor: null } } };
     }
 
+    wpCache.set(cacheKey, { data: json.data, expiresAt: Date.now() + WP_CACHE_TTL_MS });
     return json.data;
   } catch (error) {
     console.error("Fetch API Error:", error);
-    return { posts: { nodes: [], pageInfo: { hasNextPage: false, endCursor: null } } };
+    return cached ? cached.data : { posts: { nodes: [], pageInfo: { hasNextPage: false, endCursor: null } } };
   }
 }
 

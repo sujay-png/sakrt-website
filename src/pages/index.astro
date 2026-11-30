@@ -75,6 +75,7 @@ const schema = {
     }
   ]
 };
+Astro.response.headers.set('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
 ---
 
 <Layout 
@@ -82,6 +83,7 @@ const schema = {
   description="CPCB-certified compostable products including carry bags, bio-films, and cutlery engineered from 100% eco-friendly, renewable materials ."
   schema={schema}
   keyword="Mangalore compostable bags manufacturer and retailer"
+  preloadHero={true}
 >
 
   <main id="main-content">
