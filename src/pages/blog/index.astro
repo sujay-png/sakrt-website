@@ -2,6 +2,8 @@
 import BaseLayout from '../../layouts/Layout.astro';
 import { wpquery, getBlogUrl } from '../../lib/wordpress.ts';
 
+Astro.response.headers.set('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
+
 // GraphQL query to fetch posts
 const data = await wpquery({
   query: `

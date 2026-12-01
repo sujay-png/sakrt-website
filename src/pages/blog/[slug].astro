@@ -4,94 +4,79 @@ import { wpquery, getBlogUrl, getWordPressBlogKeywords } from '../../lib/wordpre
 import CallToAction from '../../components/Home/CallToAction.astro';
 import BlogCategoryArchive from '../../components/Blog/BlogCategoryArchive.astro';
 
-export const prerender = true;
+Astro.response.headers.set('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
 
-// Build both category archives and article pages at /blog/{slug}/.
-export async function getStaticPaths() {
-  const data = await wpquery({
-    query: `
-      query GetAllSlugs {
-        posts(first: 100) {
+const { slug } = Astro.params as { slug: string };
+
+const data = await wpquery({
+  query: `
+    query GetPostOrCategory($slug: ID!) {
+      post(id: $slug, idType: SLUG) {
+        slug
+        title
+        categories {
           nodes {
-            slug
-            title
-            content
-            excerpt
-            date
-            modified
-            featuredImage {
-              node {
-                sourceUrl
-                altText
-              }
+            name
+          }
+        }
+      }
+      posts(first: 100, where: { orderby: { field: DATE, order: DESC } }) {
+        nodes {
+          id
+          slug
+          title
+          excerpt
+          date
+          featuredImage {
+            node {
+              sourceUrl
+              altText
             }
-            categories {
-              nodes {
-                name
-              }
+          }
+          categories {
+            nodes {
+              name
             }
           }
         }
       }
-    `,
-  });
+    }
+  `,
+  variables: { slug },
+});
 
-  const posts = data.posts.nodes;
-  const slugify = (text: string) =>
-    text.toString().toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]+/g, '').replace(/--+/g, '-').replace(/^-+/, '').replace(/-+$/, '');
-  const categoryPages = new Map<string, { categoryName: string; posts: any[] }>();
-
-  posts.forEach((post: any) => {
-    post.categories?.nodes?.forEach((category: any) => {
-      const categorySlug = slugify(category.name);
-      if (!categoryPages.has(categorySlug)) {
-        categoryPages.set(categorySlug, { categoryName: category.name, posts: [] });
-      }
-      categoryPages.get(categorySlug)?.posts.push(post);
-    });
-  });
-
-  const postSlugs = new Set(posts.map((post: any) => post.slug));
-  const conflictingCategories = Array.from(categoryPages.keys()).filter((slug) => postSlugs.has(slug));
-  if (conflictingCategories.length > 0) {
-    throw new Error(`Blog category slugs conflict with article slugs: ${conflictingCategories.join(', ')}`);
-  }
-
-  const allCategories = Array.from(new Set(Array.from(categoryPages.values()).map((page) => page.categoryName)));
-  return [
-    ...posts.map((post: any) => ({
-      params: { slug: post.slug },
-      props: { kind: 'post', post, recentPosts: posts.slice(0, 5) },
-    })),
-    ...Array.from(categoryPages.entries()).map(([slug, page]) => ({
-      params: { slug },
-      props: { kind: 'category', categoryName: page.categoryName, categoryPosts: page.posts, allCategories },
-    })),
-  ];
-}
-interface Props {
-  kind: 'post' | 'category';
-  post?: any;
-  recentPosts?: any[];
-  categoryName?: string;
-  categoryPosts?: any[];
-  allCategories?: string[];
-}
-
-const props = Astro.props as Props;
-const isCategory = props.kind === 'category';
-const post: any = props.post;
+const post: any = data?.post || null;
 
 // 301 Redirect old /blog/[slug] URLs to new dynamic /blog/[category]/[slug] URLs
-if (!isCategory && post) {
+if (post) {
   const targetUrl = getBlogUrl(post);
   return Astro.redirect(targetUrl, 301);
 }
-const recentPosts = props.recentPosts || [];
-const categoryName = props.categoryName || '';
-const categoryPosts = props.categoryPosts || [];
-const allCategories = props.allCategories || [];
+
+const allPosts = data?.posts?.nodes || [];
 const slugify = (text: string) => text.toString().toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]+/g, '').replace(/--+/g, '-').replace(/^-+/, '').replace(/-+$/, '');
+
+const categoryPages = new Map<string, { categoryName: string; posts: any[] }>();
+allPosts.forEach((p: any) => {
+  p.categories?.nodes?.forEach((category: any) => {
+    const categorySlug = slugify(category.name);
+    if (!categoryPages.has(categorySlug)) {
+      categoryPages.set(categorySlug, { categoryName: category.name, posts: [] });
+    }
+    categoryPages.get(categorySlug)?.posts.push(p);
+  });
+});
+
+const matchedCategory = categoryPages.get(slug);
+if (!matchedCategory) {
+  return new Response('Not found', { status: 404 });
+}
+
+const isCategory = true;
+const recentPosts: any[] = [];
+const categoryName = matchedCategory.categoryName;
+const categoryPosts = matchedCategory.posts;
+const allCategories = Array.from(new Set(Array.from(categoryPages.values()).map((page) => page.categoryName)));
 const mainCatName = post?.categories?.nodes?.[0]?.name || 'general';
 const mainCategorySlug = slugify(mainCatName);
 
@@ -707,6 +692,16 @@ const pageSchema = isCategory ? {
 <!-- Add this script to make third-party div blocks interactive -->
 <script>
   function initAccordions() {
+    // Strip any WordPress-injected standalone '+' / '-' spans inside FAQ headers
+    document.querySelectorAll('.wp-content .schema-faq-question, .wp-content summary').forEach(header => {
+      header.querySelectorAll('span, i').forEach(el => {
+        const txt = (el.textContent || '').trim();
+        if (txt === '+' || txt === '-' || txt === '−' || txt === '×') {
+          (el as HTMLElement).style.display = 'none';
+        }
+      });
+    });
+
     // Find all third-party FAQ questions
     const questions = document.querySelectorAll('.schema-faq-question');
     

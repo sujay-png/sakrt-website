@@ -3,74 +3,61 @@ import BaseLayout from '../../../layouts/Layout.astro';
 import { wpquery, getBlogUrl, slugifyCategory, getWordPressBlogKeywords } from '../../../lib/wordpress';
 import CallToAction from '../../../components/Home/CallToAction.astro';
 
-export const prerender = true;
+Astro.response.headers.set('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
 
-// Build dynamic article pages at /blog/[category]/[slug]
-export async function getStaticPaths() {
-  const data = await wpquery({
-    query: `
-      query GetAllSlugs {
-        posts(first: 100) {
+const { category, slug } = Astro.params as { category: string; slug: string };
+
+const data = await wpquery({
+  query: `
+    query GetPostAndRecent($slug: ID!) {
+      post(id: $slug, idType: SLUG) {
+        slug
+        title
+        content
+        excerpt
+        date
+        modified
+        featuredImage {
+          node {
+            sourceUrl
+            altText
+          }
+        }
+        categories {
           nodes {
-            slug
-            title
-            content
-            excerpt
-            date
-            modified
-            featuredImage {
-              node {
-                sourceUrl
-                altText
-              }
+            name
+          }
+        }
+      }
+      posts(first: 6, where: { orderby: { field: DATE, order: DESC } }) {
+        nodes {
+          slug
+          title
+          date
+          featuredImage {
+            node {
+              sourceUrl
+              altText
             }
-            categories {
-              nodes {
-                name
-              }
+          }
+          categories {
+            nodes {
+              name
             }
           }
         }
       }
-    `,
-  });
+    }
+  `,
+  variables: { slug },
+});
 
-  const posts = data?.posts?.nodes || [];
-  const slugify = (text: string) =>
-    text.toString().toLowerCase().trim().replace(/\s+/g, '-').replace(/[^\w-]+/g, '').replace(/--+/g, '-').replace(/^-+/, '').replace(/-+$/, '');
+const post = data?.post || null;
+const recentPosts = data?.posts?.nodes || [];
 
-  const paths: any[] = [];
-  const seen = new Set<string>();
-
-  posts.forEach((post: any) => {
-    const catNodes = post.categories?.nodes;
-    const catNames = catNodes && catNodes.length > 0 
-      ? catNodes.map((c: any) => c.name) 
-      : ['general'];
-
-    catNames.forEach((catName: string) => {
-      const categorySlug = slugify(catName);
-      const key = `${categorySlug}/${post.slug}`;
-      if (!seen.has(key)) {
-        seen.add(key);
-        paths.push({
-          params: { category: categorySlug, slug: post.slug },
-          props: { post, recentPosts: posts.slice(0, 5) },
-        });
-      }
-    });
-  });
-
-  return paths;
+if (!post) {
+  return new Response('Blog post not found', { status: 404 });
 }
-
-interface Props {
-  post: any;
-  recentPosts: any[];
-}
-
-const { post, recentPosts = [] } = Astro.props as Props;
-const { category, slug } = Astro.params as { category: string; slug: string };
 
 const slugify = (text: string) =>
   text.toString().toLowerCase().trim().replace(/\s+/g, '-').replace(/[^\w-]+/g, '').replace(/--+/g, '-').replace(/^-+/, '').replace(/-+$/, '');
@@ -561,6 +548,31 @@ const articleSchema = {
     display: none !important;
   }
 
+  /* Hide WordPress plugin-injected + / - icon wrappers */
+  .wp-content .schema-faq-question [class*="icon"],
+  .wp-content .schema-faq-question [class*="toggle"],
+  .wp-content .schema-faq-question [class*="expand"],
+  .wp-content .schema-faq-question [class*="plus"],
+  .wp-content .schema-faq-question [class*="minus"],
+  .wp-content .schema-faq-question [class*="arrow"],
+  .wp-content .schema-faq-question [class*="chevron"],
+  .wp-content summary [class*="icon"],
+  .wp-content summary [class*="toggle"],
+  .wp-content summary [class*="expand"],
+  .wp-content summary [class*="plus"],
+  .wp-content summary [class*="minus"],
+  .wp-content summary [class*="arrow"],
+  .wp-content summary [class*="chevron"] {
+    display: none !important;
+  }
+
+  /* Clear any rogue global pseudo-elements that might add a + or - */
+  .wp-content .schema-faq-question::before,
+  .wp-content summary::before {
+    content: none !important;
+    display: none !important;
+  }
+
   /* Add custom plus icon */
   .wp-content .schema-faq-question::after,
   .wp-content summary::after {
@@ -703,6 +715,16 @@ const articleSchema = {
 <!-- Add this script to make third-party div blocks interactive -->
 <script>
   function initAccordions() {
+    // Strip any WordPress-injected standalone '+' / '-' spans inside FAQ headers
+    document.querySelectorAll('.wp-content .schema-faq-question, .wp-content summary').forEach(header => {
+      header.querySelectorAll('span, i').forEach(el => {
+        const txt = (el.textContent || '').trim();
+        if (txt === '+' || txt === '-' || txt === '−' || txt === '×') {
+          (el as HTMLElement).style.display = 'none';
+        }
+      });
+    });
+
     // Find all third-party FAQ questions
     const questions = document.querySelectorAll('.schema-faq-question');
     

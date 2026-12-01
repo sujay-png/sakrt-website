@@ -3,71 +3,63 @@ import BaseLayout from '../../../layouts/Layout.astro';
 import { wpquery } from '../../../lib/wordpress.ts';
 import BlogCategoryArchive from '../../../components/Blog/BlogCategoryArchive.astro';
 
-export const prerender = true;
+Astro.response.headers.set('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
 
-export async function getStaticPaths() {
-  const data = await wpquery({
-    query: `
-      query GetBlogs {
-        posts(first: 100) {
-          nodes {
-            id
-            title
-            slug
-            date
-            excerpt
-            featuredImage {
-              node {
-                sourceUrl
-                altText
-              }
+const { category } = Astro.params as { category: string };
+
+const data = await wpquery({
+  query: `
+    query GetBlogs {
+      posts(first: 100) {
+        nodes {
+          id
+          title
+          slug
+          date
+          excerpt
+          featuredImage {
+            node {
+              sourceUrl
+              altText
             }
-            categories {
-              nodes {
-                name
-              }
+          }
+          categories {
+            nodes {
+              name
             }
           }
         }
       }
-    `,
-  });
+    }
+  `,
+});
 
-  const allPosts = data.posts.nodes;
-  
-  const allCategories = new Set<string>();
-  allPosts.forEach((post: any) => {
-    if (post.categories && post.categories.nodes) {
-      post.categories.nodes.forEach((cat: any) => {
-        allCategories.add(cat.name);
-      });
+const allPosts = data?.posts?.nodes || [];
+const slugify = (text: string) =>
+  text.toString().toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]+/g, '').replace(/--+/g, '-').replace(/^-+/, '').replace(/-+$/, '');
+
+const allCategoriesSet = new Set<string>();
+let matchedCategoryName = '';
+const categoryPosts: any[] = [];
+
+allPosts.forEach((post: any) => {
+  const postCategories = post.categories?.nodes?.map((c: any) => c.name) || [];
+  postCategories.forEach((catName: string) => {
+    allCategoriesSet.add(catName);
+    if (slugify(catName) === category) {
+      matchedCategoryName = catName;
+      categoryPosts.push(post);
     }
   });
+});
 
-  const slugify = (text: string) => 
-    text.toString().toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]+/g, '').replace(/--+/g, '-').replace(/^-+/, '').replace(/-+$/, '');
-
-  return Array.from(allCategories).map(categoryName => {
-    const categoryPosts = allPosts.filter((post: any) => {
-      const postCategories = post.categories?.nodes.map((c: any) => c.name) || [];
-      return postCategories.includes(categoryName);
-    });
-
-    return {
-      params: { category: slugify(categoryName) },
-      props: { 
-        categoryName,
-        posts: categoryPosts,
-        allCategories: Array.from(allCategories)
-      }
-    };
-  });
+if (!matchedCategoryName) {
+  return new Response('Category not found', { status: 404 });
 }
 
-const { categoryName, posts, allCategories } = Astro.props;
-
-const slugify = (text: string) => 
-  text.toString().toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]+/g, '').replace(/--+/g, '-').replace(/^-+/, '').replace(/-+$/, '');
+const categoryName = matchedCategoryName;
+const posts = categoryPosts;
+const allCategories = Array.from(allCategoriesSet);
 
 const formatDate = (dateString: string) => {
   const date = new Date(dateString);

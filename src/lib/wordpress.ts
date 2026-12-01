@@ -7,6 +7,7 @@ interface WPGraphQLParams {
 }
 
 const wpCache = new Map<string, { data: any; expiresAt: number }>();
+const inFlightRequests = new Map<string, Promise<any>>();
 const WP_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
 
 // 1. THE CORE FETCHER
@@ -18,37 +19,49 @@ export async function wpquery({ query, variables = {} }: WPGraphQLParams) {
     return cached.data;
   }
 
-  try {
-    const response = await fetch(wpUrl, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      signal: AbortSignal.timeout(4000),
-      body: JSON.stringify({
-        query,
-        variables,
-      }),
-    });
-
-    if (!response.ok) {
-      console.error("[GraphQL Network Error]:", await response.text());
-      return cached ? cached.data : { posts: { nodes: [], pageInfo: { hasNextPage: false, endCursor: null } } };
-    }
-
-    const json = await response.json();
-    
-    if (json.errors) {
-      console.error("[GraphQL Errors]:", json.errors);
-      return cached ? cached.data : { posts: { nodes: [], pageInfo: { hasNextPage: false, endCursor: null } } };
-    }
-
-    wpCache.set(cacheKey, { data: json.data, expiresAt: Date.now() + WP_CACHE_TTL_MS });
-    return json.data;
-  } catch (error) {
-    console.error("Fetch API Error:", error);
-    return cached ? cached.data : { posts: { nodes: [], pageInfo: { hasNextPage: false, endCursor: null } } };
+  const existingRequest = inFlightRequests.get(cacheKey);
+  if (existingRequest) {
+    return existingRequest;
   }
+
+  const requestPromise = (async () => {
+    try {
+      const response = await fetch(wpUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        signal: AbortSignal.timeout(20000),
+        body: JSON.stringify({
+          query,
+          variables,
+        }),
+      });
+
+      if (!response.ok) {
+        console.error("[GraphQL Network Error]:", await response.text());
+        return cached ? cached.data : { posts: { nodes: [], pageInfo: { hasNextPage: false, endCursor: null } } };
+      }
+
+      const json = await response.json();
+
+      if (json.errors) {
+        console.error("[GraphQL Errors]:", json.errors);
+        return cached ? cached.data : { posts: { nodes: [], pageInfo: { hasNextPage: false, endCursor: null } } };
+      }
+
+      wpCache.set(cacheKey, { data: json.data, expiresAt: Date.now() + WP_CACHE_TTL_MS });
+      return json.data;
+    } catch (error) {
+      console.error("Fetch API Error:", error);
+      return cached ? cached.data : { posts: { nodes: [], pageInfo: { hasNextPage: false, endCursor: null } } };
+    } finally {
+      inFlightRequests.delete(cacheKey);
+    }
+  })();
+
+  inFlightRequests.set(cacheKey, requestPromise);
+  return requestPromise;
 }
 
 // 2. TYPESCRIPT INTERFACES
