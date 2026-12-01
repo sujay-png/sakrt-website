@@ -8,7 +8,11 @@ export default defineConfig({
   trailingSlash: "always",
   integrations: [sitemap()],
   output: "server",
-  adapter: vercel(),
+  adapter: vercel({
+    isr: {
+      expiration: 300,
+    },
+  }),
   redirects: {
     "/biodegradable-water-bottles-mangalore": "/",
   },

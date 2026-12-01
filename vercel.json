@@ -8,6 +8,15 @@
           "value": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
         }
       ]
+    },
+    {
+      "source": "/(fonts|hero|logo|images|compostable-bags|compostable-films|compostable-pouches|tableware|about|certificates)/(.+)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ]
 }

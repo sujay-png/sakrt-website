@@ -52,8 +52,8 @@ const formatDate = (dateString: string) => {
     <!-- Journal Cards Grid -->
     <div class="journal-grid">
       {posts.map((post: any) => {
-        const catName = post.categories?.nodes?.[0]?.name || "general";
-        const catSlug = encodeURIComponent(catName.toLowerCase().replace(/\s+/g, '-'));
+        const plainTitle = (post.title || '').replace(/<[^>]*>/g, '').trim();
+        const shortTitle = plainTitle.length > 36 ? `${plainTitle.slice(0, 36).trim()}...` : plainTitle;
         return (
         <div class="journal-card">
           <a href={getBlogUrl(post)} class="journal-card-content">
@@ -71,8 +71,8 @@ const formatDate = (dateString: string) => {
             <h3 set:html={post.title}></h3>
           </div>
           </a>
-          <a href={getBlogUrl(post)} class="journal-read-more" aria-label={`Read more about ${post.title.replace(/<[^>]*>/g, '')}`}>
-            Read More <span class="journal-read-more__arrow" aria-hidden="true">&raquo;</span>
+          <a href={getBlogUrl(post)} class="journal-read-more" aria-label={`Read article: ${plainTitle}`}>
+            Read: {shortTitle} <span class="journal-read-more__arrow" aria-hidden="true">&raquo;</span>
           </a>
         </div>
       );

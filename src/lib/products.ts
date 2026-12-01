@@ -99,9 +99,11 @@ export const officialProductSlugMap: Record<string, string> = {
   "compostable plates": "compostable-plates",
   "compostable square plate": "compostable-plates",
 
-  // 11. Compostable dona bowl -> dona-bowls
+  // 11. Compostable dona bowl -> dona-bowls / compostable-lid-bowls
   "compostable-dona-bowl": "dona-bowls",
   "dona-bowls": "dona-bowls",
+  "compostable-lid-bowls": "compostable-lid-bowls",
+  "compostable lid bowls": "compostable-lid-bowls",
   "biodegradable-bowl": "dona-bowls",
   "biodegradable bowl": "dona-bowls",
   "compostable dona bowl": "dona-bowls",

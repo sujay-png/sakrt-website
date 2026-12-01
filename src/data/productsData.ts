@@ -112,17 +112,49 @@ export const tablewareProducts = [
     ],
     longTitle: "Eco Friendly Disposable Bowls For Plastic-Free Dining",
     aboutTitle: "About This Product",
-    aboutBullets: [
-      "Eco friendly disposable bowls are made from natural, bio-based materials, these eco friendly Bowls are safe, non-toxic, and food-grade.",
-      "100% chemical-free and hygienic, ensuring safe contact with all types of food.",
-      "Designed to biodegrade within 3–6 months under proper composting conditions.",
-      "Strong and durable construction makes them ideal for both hot and cold foods.",
-      "Leak-resistant and sturdy, suitable for liquids, gravies, and sauces.",
-      "Free from wax coatings, plastic layers, or synthetic linings.",
-      "Offers a clean, sustainable alternative to plastic and laminated paper bowls.",
-      "Maintains food taste and quality without chemical transfer.",
-      "Lightweight yet robust for everyday and bulk usage.",
-      "Supports eco-conscious lifestyles and responsible waste management.",
+    specificationsTitle: "About This Item",
+    aboutBullets: [],
+    specifications: [
+      {
+        label: "Product Name",
+        value: "100% Compostable Eco-Friendly Disposable Bowls"
+      },
+      {
+        label: "Material Composition",
+        value: "100% Plant-Based Renewable Materials (Sugarcane Bagasse / Plant Fibers; zero plastic, wax coatings, or synthetic linings)"
+      },
+      {
+        label: "Food Safety & Hygiene",
+        value: "100% Food-Grade, BPA-Free, Non-Toxic, Odor-Free, and Tasteless (maintains food flavor without chemical leaching)"
+      },
+      {
+        label: "Thermal Resistance",
+        value: "Heat-resistant up to 120°C; microwave-safe for hot soups, curries, and gravies, and suitable for cold desserts and salads"
+      },
+      {
+        label: "Structural Performance",
+        value: "Heavy-duty, leak-resistant, oil- and water-repellent construction with a sturdy base that prevents bending or sogginess"
+      },
+      {
+        label: "Certifications & Compliance",
+        value: "CPCB Approved, CIPET Tested, and compliant with India's Plastic Waste Management Rules (IS 17088 / ASTM D6400 / EN 13432)"
+      },
+      {
+        label: "Composting Timeline",
+        value: "Biodegrades completely within 90 to 180 days (3 to 6 months) under proper composting conditions into nutrient-rich organic matter"
+      },
+      {
+        label: "Available Capacities & Styles",
+        value: "Standard portion and meal sizes (including 150 ml dona bowls up to full meal bowls) in a natural, stackable finish"
+      },
+      {
+        label: "Customization & Branding",
+        value: "Custom bulk orders, private-label branding, and distribution partnerships available"
+      },
+      {
+        label: "Supply & MOQ",
+        value: "Factory-direct wholesale supply from Padmanoor, Kinnigoli, Mangaluru; flexible MOQs for restaurants, cloud kitchens, caterers, and events"
+      }
     ],
     ratingText: "BPA-free and non-toxic, safe for serving food.",
     whyChooseTitle: "Why Choose Eco friendly Bowls",
@@ -351,18 +383,50 @@ export const tablewareProducts = [
     name: "Compostable Dona Bowl",
     slug: "compostable-dona-bowl",
     category: "food-packaging-boxes",
-    image:
-      "/tableware/imgi_12_biodegradable-bags-compostable-products-eco-product-1.webp",
+    image: "/tableware/Compostable cornstarch bowls 350 ml.webp",
+    subImages: [
+      "/tableware/Baggase cornstarch bowls 350 ml.webp",
+      "/tableware/Biodegradable cornstarch bowls 350 ml.jpg",
+      "/tableware/Compostable cornstarch baggase bowls 350 ml.jpg",
+      "/tableware/Compostable sugar cane baggase cornstarch bowls 350 ml.webp",
+    ],
     longTitle: "Eco-Friendly biodegradable bowl",
     aboutTitle: "About This Item",
-    aboutBullets: [
-      "Sterilized compostable bowls provide a clean, germ-free surface for safe food serving.",
-      "Made from renewable corn-starch and sugarcane waste materials, these bowls support a sustainable lifestyle.",
-      "Designed to combine natural aesthetics with everyday convenience.",
-      "Strong construction prevents leakage while remaining easy to handle.",
-      "Suitable for both dry and semi-liquid food items.",
-      "Replaces plastic and foam bowls with an eco-friendly option.",
-      "biodegradable bowl.",
+    specificationsTitle: "About This Item",
+    aboutBullets: [],
+    specifications: [
+      {
+        label: "Material Composition",
+        value: "CPLA (Crystallized Polylactic Acid) — 100% plant-based, food-safe bioplastic derived from renewable corn starch and sugarcane"
+      },
+      {
+        label: "Available Capacities",
+        value: "300 ml / 500 ml"
+      },
+      {
+        label: "Dimensions",
+        value: "Top Diameter: 136 mm | Bottom Diameter: 109.9 mm | Height: 40.5 mm"
+      },
+      {
+        label: "Thermal & Appliance Safety",
+        value: "Heat resistant, microwave safe, and freezer safe"
+      },
+      {
+        label: "Structural Performance",
+        value: "Strong, lightweight, oil-proof, and leak-proof"
+      },
+      {
+        label: "Toxicity & Food Safety",
+        value: "100% food-grade, non-toxic, and free from conventional plastics or BPA"
+      },
+      {
+        label: "End-of-Life & Sustainability",
+        value: "100% biodegradable and compostable (IS 17088 / CPCB compliant)"
+      },
+      {
+        label: "Customization & Supply",
+        value: "Custom sizes and brand printing available on bulk wholesale orders from SAKRT, Mangaluru"
+      }
     ],
     ratingText: "BPA-free and non-toxic, safe for serving food.",
     whyChooseTitle: "Why Choose biodegradable bowl?",
@@ -443,7 +507,14 @@ export const bagProducts = [
     name: "Compostable Bag",
     slug: "compostable-bag",
     category: "carry-bags",
-    image: "/compostable-bags/new-compostable-bag.webp",
+    image: "/compostable-bags/carry-bag-sub1.webp",
+    subImages: [
+      ,
+      "/compostable-bags/carry-bag-sub2.webp",
+      "/compostable-bags/carry-bag-sub3.webp",
+      "/compostable-bags/carry-bag-sub4.webp",
+      "/compostable-bags/carry-bag-main.webp",
+    ],
     longTitle: "Compostable Bag",
     aboutTitle: "About This Item",
     specificationsTitle: "About This Item",
@@ -1518,14 +1589,16 @@ export const productSEOMap: Record<string, { title: string; desc: string; h1: st
     h1: "Best Eco friendly biodegradable bottles",
   },
   "carry-bag": {
-    title: "Carry Bags | 100% Disposable Bag | Eco Carry Bags",
-    desc: "Compostable carry bags- CPCB certified fully non plastic carry bags perfect for eco-sustainable retailers & enterprises.",
+    title: "Compostable Carry Bags Wholesale Manufacturer | Ask for Samples",
+    desc: "Buy CPCB-approved compostable carry bags in bulk directly from manufacturer. Ideal for retail, grocery, & e-commerce businesses. Request a free sample now!",
     h1: "Eco-Friendly carry bag for Shopping, Food, and Everyday Use",
+    keywords: "Wholesale carry bags mangalore, Biodegradable carry bags, bioplastic bags",
   },
   "compostable-bag": {
-    title: "Carry Bags | 100% Disposable Bag | Eco Carry Bags",
-    desc: "Compostable carry bags- CPCB certified fully non plastic carry bags perfect for eco-sustainable retailers & enterprises.",
+    title: "Compostable Carry Bags Wholesale Manufacturer | Ask for Samples",
+    desc: "Buy CPCB-approved compostable carry bags in bulk directly from manufacturer. Ideal for retail, grocery, & e-commerce businesses. Request a free sample now!",
     h1: "Eco-Friendly carry bag for Shopping, Food, and Everyday Use",
+    keywords: "Wholesale carry bags mangalore, Biodegradable carry bags, bioplastic bags",
   },
   "agriculture-mulch-films": {
     title: "mulch film roll | Mulch Rolling Films | 100% Compostable",
@@ -1587,11 +1660,13 @@ export const productSEOMap: Record<string, { title: string; desc: string; h1: st
     title: "Eco friendly Disposable Bowls | 100% Compostable Bowls",
     desc: "Eco friendly disposable bowls from plant-based materials are perfect for eco-conscious homes, parties, or businesses.",
     h1: "Eco Friendly Disposable Bowls For Plastic-Free Dining",
+    keywords: "Eco friendly Disposable Bowls, Biodegradable bowls",
   },
   "compostable-bowl": {
     title: "Eco friendly Disposable Bowls | 100% Compostable Bowls",
     desc: "Eco friendly disposable bowls from plant-based materials are perfect for eco-conscious homes, parties, or businesses.",
     h1: "Eco Friendly Disposable Bowls For Plastic-Free Dining",
+    keywords: "Eco friendly Disposable Bowls, Biodegradable bowls",
   },
   "pet-poop-bags": {
     title: "Pet poop bags | 100% Compostable Product | Poop bags",
@@ -1614,14 +1689,19 @@ export const productSEOMap: Record<string, { title: string; desc: string; h1: st
     h1: "Compostable Plates Made From 100% Sugarcane Fiber",
   },
   "dona-bowls": {
-    title: "biodegradable bowl | 100% Eco-friendly Product",
-    desc: "Biodegradable bowl perfect for eco-conscious dining. Made from natural materials, ideal for serving hot and cold foods.",
-    h1: "Eco-Friendly biodegradable bowl",
+    title: "Biodegradable Bowl With Lid | 100% Eco-friendly Product",
+    desc: "Biodegradable bowl with lid made from 100% eco-friendly, plant-based materials. Durable, leak-proof, and compostable ideal for takeout, delivery, and events.",
+    h1: "Biodegradable bowl with lid",
+  },
+  "compostable-lid-bowls": {
+    title: "Biodegradable Bowl With Lid | 100% Eco-friendly Product",
+    desc: "Biodegradable bowl with lid made from 100% eco-friendly, plant-based materials. Durable, leak-proof, and compostable ideal for takeout, delivery, and events.",
+    h1: "Biodegradable Bowl With Lid",
   },
   "compostable-dona-bowl": {
-    title: "biodegradable bowl | 100% Eco-friendly Product",
-    desc: "Biodegradable bowl perfect for eco-conscious dining. Made from natural materials, ideal for serving hot and cold foods.",
-    h1: "Eco-Friendly biodegradable bowl",
+    title: "Biodegradable Bowl With Lid | 100% Eco-friendly Product",
+    desc: "Biodegradable bowl with lid made from 100% eco-friendly, plant-based materials. Durable, leak-proof, and compostable ideal for takeout, delivery, and events.",
+    h1: "Eco-Friendly Biodegradable Bowl",
   },
   "spoons": {
     title: "Biodegradable spoons | 100% compostable | Ask for samples",
