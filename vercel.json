@@ -1,4 +1,18 @@
 {
+  "regions": ["bom1"],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "sakrt.in"
+        }
+      ],
+      "destination": "https://www.sakrt.in/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

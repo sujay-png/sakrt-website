@@ -4,10 +4,13 @@ import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
 
 export default defineConfig({
-  site: "https://sakrt.in",
+  site: "https://www.sakrt.in",
   trailingSlash: "always",
   integrations: [sitemap()],
   output: "server",
+  build: {
+    inlineStylesheets: "always",
+  },
   adapter: vercel({
     isr: {
       expiration: 300,

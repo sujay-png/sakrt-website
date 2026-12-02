@@ -1,0 +1,349 @@
+---
+// src/components/Home/WhereDoYouFit.astro
+const segments = [
+  {
+    id: 'retail',
+    label: 'Retail & grocery',
+    titleLine1: 'From your counter.',
+    titleLine2: 'To their everyday.',
+    desc: 'Make a considered choice at the point of purchase. Find carry bags that suit your products, basket weights, and brand — without treating packaging as an afterthought.',
+    bullets: [
+      'Carry bags for daily shopping',
+      'Dimensions and load requirements',
+      'Custom-printing options',
+    ],
+    image: '/compostable-bags/carry-bag-main.webp',
+    alt: 'SAKRT CPCB-certified compostable carry bag for retail and grocery',
+    ctaHref: '/contact-us/',
+  },
+  {
+    id: 'hospitality',
+    label: 'Food & hospitality',
+    titleLine1: 'Serve hot or cold.',
+    titleLine2: 'Zero plastic guilt.',
+    desc: 'Upgrade dine-in, takeaway, and catering with leak-proof compostable tableware, bowls, plates, and plant-based bottles engineered for real food-service demands.',
+    bullets: [
+      'Heat-resistant bowls, plates & cups',
+      'BPA-free, food-grade PLA bottles',
+      'Bulk catering & restaurant supply',
+    ],
+    image: '/tableware/Compostable cornstarch bowls 350 ml.webp',
+    alt: 'SAKRT compostable food bowls and tableware for hospitality',
+    ctaHref: '/contact-us/',
+  },
+  {
+    id: 'brands',
+    label: 'Brands & distributors',
+    titleLine1: 'Built for scale.',
+    titleLine2: 'Backed by compliance.',
+    desc: 'Partner directly with our Kinnigoli manufacturing facility for CPCB-certified courier mailers, garment bags, pouches, and custom-branded wholesale runs across India.',
+    bullets: [
+      'Factory-direct wholesale & flexible MOQs',
+      'CPCB & CIPET compliance documentation',
+      'Custom sizes, gauges & brand printing',
+    ],
+    image: '/compostable-bags/imgi_11_courier-bags.webp',
+    alt: 'SAKRT compostable courier bags and bulk B2B packaging',
+    ctaHref: '/contact-us/',
+  },
+];
+---
+
+<section class="where-fit-section" id="where-do-you-fit">
+  <div class="where-fit-container">
+    <h2 class="where-fit-heading">Where do you fit in?</h2>
+
+    <!-- Segment Tabs -->
+    <div class="segment-tabs" role="tablist" aria-label="Business segments">
+      {segments.map((seg, idx) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          aria-controls={`panel-${seg.id}`}
+          id={`tab-${seg.id}`}
+          data-segment-tab={seg.id}
+          class={`segment-tab-btn ${idx === 0 ? 'is-active' : ''}`}
+        >
+          <span>{seg.label}</span>
+          <span class="tab-arrow" aria-hidden="true">↗</span>
+        </button>
+      ))}
+    </div>
+
+    <!-- Panels -->
+    <div class="segment-panels">
+      {segments.map((seg, idx) => (
+        <div
+          id={`panel-${seg.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${seg.id}`}
+          data-segment-panel={seg.id}
+          class={`segment-card ${idx === 0 ? 'is-active' : ''}`}
+          hidden={idx !== 0}
+        >
+          <div class="segment-left">
+            <h3 class="segment-title">
+              {seg.titleLine1}<br />
+              {seg.titleLine2}
+            </h3>
+
+            <p class="segment-desc">{seg.desc}</p>
+
+            <ul class="segment-bullets">
+              {seg.bullets.map((bullet) => (
+                <li>
+                  <svg class="bullet-check" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="segment-cta-wrap">
+              <a href={seg.ctaHref} class="segment-cta-btn">
+                <span>Talk about your project</span>
+                <span class="cta-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="segment-right">
+            <img
+              src={seg.image}
+              alt={seg.alt}
+              class="segment-img"
+              loading="lazy"
+              decoding="async"
+              width="720"
+              height="580"
+            />
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  function initWhereDoYouFitTabs() {
+    const section = document.getElementById('where-do-you-fit');
+    if (!section || section.dataset.initialized) return;
+    section.dataset.initialized = 'true';
+
+    const tabs = section.querySelectorAll<HTMLButtonElement>('[data-segment-tab]');
+    const panels = section.querySelectorAll<HTMLElement>('[data-segment-panel]');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.getAttribute('data-segment-tab');
+
+        tabs.forEach((t) => {
+          const isMatch = t.getAttribute('data-segment-tab') === targetId;
+          t.classList.toggle('is-active', isMatch);
+          t.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+
+        panels.forEach((p) => {
+          const isMatch = p.getAttribute('data-segment-panel') === targetId;
+          p.classList.toggle('is-active', isMatch);
+          p.hidden = !isMatch;
+        });
+      });
+    });
+  }
+
+  initWhereDoYouFitTabs();
+  document.addEventListener('astro:page-load', initWhereDoYouFitTabs);
+</script>
+
+<style>
+  .where-fit-section {
+    background-color: #FAFBF7;
+    padding: clamp(56px, 7vw, 88px) var(--gutter, 24px);
+    position: relative;
+    z-index: 2;
+  }
+
+  .where-fit-container {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .where-fit-heading {
+    font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: clamp(2rem, 3.8vw, 2.75rem);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    color: #10281C;
+    margin: 0 0 24px 0;
+    line-height: 1.15;
+  }
+
+  /* Tabs Row */
+  .segment-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .segment-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 9999px;
+    border: 1px solid #C9D0C6;
+    background-color: #ffffff;
+    color: #10281C;
+    font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .segment-tab-btn:hover {
+    border-color: #133822;
+  }
+
+  .segment-tab-btn.is-active {
+    background-color: #133822;
+    border-color: #133822;
+    color: #ffffff;
+  }
+
+  .tab-arrow {
+    font-size: 0.95rem;
+    opacity: 0.85;
+  }
+
+  /* Split Card */
+  .segment-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #EAE5DB;
+    border: 1px solid rgba(16, 40, 28, 0.08);
+  }
+
+  .segment-card[hidden] {
+    display: none;
+  }
+
+  .segment-left {
+    background-color: #EAE5DB;
+    padding: clamp(32px, 5vw, 56px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .segment-title {
+    font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+    font-weight: 400;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    color: #10281C;
+    margin: 0 0 18px 0;
+  }
+
+  .segment-desc {
+    font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: #3A4A41;
+    margin: 0 0 24px 0;
+    max-width: 46ch;
+  }
+
+  .segment-bullets {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .segment-bullets li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.9375rem;
+    color: #1E3328;
+  }
+
+  .bullet-check {
+    color: #3D5245;
+    flex-shrink: 0;
+  }
+
+  .segment-cta-wrap {
+    margin-top: 4px;
+  }
+
+  .segment-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: 9999px;
+    background-color: #133822;
+    color: #ffffff;
+    font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .segment-cta-btn .cta-arrow {
+    transition: transform 0.2s ease;
+  }
+
+  .segment-cta-btn:hover {
+    background-color: #0D2617;
+    transform: translateY(-1px);
+  }
+
+  .segment-cta-btn:hover .cta-arrow {
+    transform: translateX(3px);
+  }
+
+  /* Right Image Panel */
+  .segment-right {
+    background-color: #DCE6DF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 360px;
+    overflow: hidden;
+  }
+
+  .segment-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (max-width: 860px) {
+    .segment-card {
+      grid-template-columns: 1fr;
+    }
+
+    .segment-right {
+      min-height: 280px;
+      max-height: 360px;
+    }
+  }
+</style>

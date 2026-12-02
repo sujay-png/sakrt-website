@@ -1,7 +1,7 @@
 ---
 // src/components/Footer.astro
-import cipetImg from '../images/CIPET.webp';
-import isoImg from '../images/iso.png';
+import cipetImg from '../images/cipet-badge.webp';
+import isoImg from '../images/iso-badge.webp';
 ---
 
 <footer class="footer-section">
@@ -14,17 +14,17 @@ import isoImg from '../images/iso.png';
         <!-- Column 1: Brand & Bio -->
         <div class="footer-col brand-col">
           <a href="/" class="footer-logo-link" aria-label="SAKRT Home">
-            <img src="/logo/footer-logo.webp" alt="SAKRT Logo" class="footer-logo" />
+            <img src="/logo/footer-logo.webp" alt="SAKRT Logo" class="footer-logo" width="120" height="48" loading="lazy" decoding="async" />
           </a>
           <p class="footer-desc">
             SAKRT is the reliable partner in Manufacturing & Distributing Govt certified compostable products for retailers and industrial enterprises.
           </p>
           <div class="footer-badges">
             <a href="/our-certifications/" aria-label="Our Certifications">
-              <img src={typeof cipetImg === 'string' ? cipetImg : cipetImg.src} alt="CIPET Certified" class="footer-badge" />
+              <img src={typeof cipetImg === 'string' ? cipetImg : cipetImg.src} alt="CIPET Certified" class="footer-badge" width="200" height="200" loading="lazy" decoding="async" />
             </a>
             <a href="/our-certifications/" aria-label="Our Certifications">
-              <img src={typeof isoImg === 'string' ? isoImg : isoImg.src} alt="ISO Certified" class="footer-badge" />
+              <img src={typeof isoImg === 'string' ? isoImg : isoImg.src} alt="ISO Certified" class="footer-badge" width="200" height="155" loading="lazy" decoding="async" />
             </a>
           </div>
         </div>
