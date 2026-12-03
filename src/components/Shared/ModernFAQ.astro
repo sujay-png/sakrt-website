@@ -19,9 +19,9 @@ const { title, faqs } = Astro.props;
     {faqs.map((faq, index) => (
       <details class="faq-item" name="faq-accordion">
         <summary class="faq-question">
-          <span class="question-text">
+          <h2 class="question-text">
             <strong>{index + 1}.</strong> {faq.question}
-          </span>
+          </h2>
           <span class="faq-icon">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chevron">
               <polyline points="6 9 12 15 18 9"></polyline>
@@ -95,6 +95,12 @@ const { title, faqs } = Astro.props;
     display: flex;
     gap: 0.75rem;
     align-items: flex-start;
+    font-size: inherit;
+    font-weight: inherit;
+    font-family: inherit;
+    color: inherit;
+    margin: 0;
+    line-height: 1.4;
   }
 
   .question-text strong {

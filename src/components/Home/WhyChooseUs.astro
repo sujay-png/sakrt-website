@@ -54,7 +54,9 @@ const faqs = [
       <div class="faq-container">
         {faqs.map((faq) => (
           <details class="faq-details">
-            <summary class="faq-summary">{faq.question}</summary>
+            <summary class="faq-summary">
+              <h2 class="faq-question-heading">{faq.question}</h2>
+            </summary>
             <p class="faq-answer" set:html={faq.answer}></p>
           </details>
         ))}
@@ -178,6 +180,15 @@ const faqs = [
 
   .faq-summary:hover {
     color: var(--brand, #0d3d26);
+  }
+
+  .faq-question-heading {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    font-family: inherit;
+    color: inherit;
+    line-height: 1.4;
   }
 
   /* Clear default arrows */

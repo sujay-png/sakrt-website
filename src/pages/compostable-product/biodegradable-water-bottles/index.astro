@@ -2,7 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import BiodegradableWaterBottle from '../../../components/Product Details/BiodegradableWaterBottle.astro';
 
-const schema = {
+const productSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -18,9 +18,11 @@ const schema = {
         "caption": "SAKRT Logo"
       },
       "image": "https://www.sakrt.in/logo/footer-logo.webp",
+      "description": "CPCB-certified manufacturer and wholesale supplier of 100% plant-based compostable bags, biodegradable PLA water bottles, and sustainable packaging solutions in Mangaluru, Karnataka.",
       "telephone": "+91-7975310662",
       "email": "hello@sakrt.in",
-      "hasMap": "https://share.google/RsRnI7qwqeBXrtp6z",
+      "priceRange": "₹3–₹50 per unit ",
+      "hasMap": "https://share.google/XXdTb15AosmBoq2d7",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "2-43(1), Kripam, Padmanoor, Kinnigoli",
@@ -34,30 +36,33 @@ const schema = {
         "latitude": 13.0645,
         "longitude": 74.8465
       },
-      "areaServed": [
+      "openingHoursSpecification": [
         {
-          "@type": "City",
-          "name": "Mangaluru"
-        },
-        {
-          "@type": "AdministrativeArea",
-          "name": "Dakshina Kannada"
-        },
-        {
-          "@type": "AdministrativeArea",
-          "name": "Udupi"
-        },
-        {
-          "@type": "State",
-          "name": "Karnataka"
-        },
-        {
-          "@type": "Country",
-          "name": "India"
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "opens": "09:00",
+          "closes": "18:00"
         }
       ],
+      "areaServed": [
+        { "@type": "City", "name": "Mangaluru" },
+        { "@type": "AdministrativeArea", "name": "Dakshina Kannada" },
+        { "@type": "AdministrativeArea", "name": "Udupi" },
+        { "@type": "State", "name": "Karnataka" },
+        { "@type": "Country", "name": "India" }
+      ],
       "sameAs": [
-        "https://share.google/RsRnI7qwqeBXrtp6z"
+        "https://www.instagram.com/sakrt.in/",
+        "https://in.linkedin.com/company/sakrt",
+        "https://www.facebook.com/profile.php?id=61577490891210",
+        "https://share.google/XXdTb15AosmBoq2d7"
       ]
     },
     {
@@ -67,26 +72,6 @@ const schema = {
       "name": "SAKRT",
       "publisher": {
         "@id": "https://www.sakrt.in/#organization"
-      },
-      "inLanguage": "en-IN"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://www.sakrt.in/compostable-product/biodegradable-water-bottles/#webpage",
-      "url": "https://www.sakrt.in/compostable-product/biodegradable-water-bottles/",
-      "name": "Biodegradable Water Bottles Manufacturer & Supplier | SAKRT",
-      "description": "Source CPCB-certified, 100% plant-based biodegradable water bottles in bulk from SAKRT, Mangaluru. BPA-free, IS 17088-compliant PLA alternatives to plastic.",
-      "isPartOf": {
-        "@id": "https://www.sakrt.in/#website"
-      },
-      "about": {
-        "@id": "https://www.sakrt.in/compostable-product/biodegradable-water-bottles/#product"
-      },
-      "mainEntity": {
-        "@id": "https://www.sakrt.in/compostable-product/biodegradable-water-bottles/#product"
-      },
-      "breadcrumb": {
-        "@id": "https://www.sakrt.in/compostable-product/biodegradable-water-bottles/#breadcrumb"
       },
       "inLanguage": "en-IN"
     },
@@ -115,22 +100,41 @@ const schema = {
       ]
     },
     {
+      "@type": "WebPage",
+      "@id": "https://www.sakrt.in/compostable-product/biodegradable-water-bottles/#webpage",
+      "url": "https://www.sakrt.in/compostable-product/biodegradable-water-bottles/",
+      "name": "Biodegradable Water Bottles Wholesale Supplier | SAKRT",
+      "description": "Order CPCB-certified, IS 17088-compliant biodegradable PLA water bottles in bulk from SAKRT, Mangalore. BPA-free packaging for corporate, hotel & event supply.",
+      "isPartOf": {
+        "@id": "https://www.sakrt.in/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://www.sakrt.in/_astro/Bioplastic%20Drinking%20water-bottle.9xalVQ-m.webp"
+      },
+      "breadcrumb": {
+        "@id": "https://www.sakrt.in/compostable-product/biodegradable-water-bottles/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.sakrt.in/compostable-product/biodegradable-water-bottles/#product"
+      },
+      "inLanguage": "en-IN"
+    },
+    {
       "@type": "Product",
       "@id": "https://www.sakrt.in/compostable-product/biodegradable-water-bottles/#product",
-      "name": "Biodegradable Water Bottles",
-      "alternateName": [
-        "Plastic Bottles Biodegradable Alternative",
-        "Eco Water Bottles Mangalore",
-        "CPCB-Certified PLA Water Bottles"
-      ],
-      "description": "Source CPCB-certified, 100% plant-based biodegradable water bottles in bulk from SAKRT, Mangaluru. BPA-free, IS 17088-compliant PLA alternatives to plastic.",
+      "name": "Biodegradable PLA Water Bottles",
+      "alternateName": "Wholesale Bioplastic & Compostable Bio Water Bottles",
+      "description": "Order CPCB-certified, IS 17088-compliant biodegradable PLA water bottles in bulk from SAKRT, Mangalore. BPA-free packaging for corporate, hotel & event supply.",
       "url": "https://www.sakrt.in/compostable-product/biodegradable-water-bottles/",
       "image": [
-        "https://www.sakrt.in/logo/footer-logo.webp"
+        "https://www.sakrt.in/_astro/Bioplastic%20Drinking%20water-bottle.9xalVQ-m.webp",
+        "https://www.sakrt.in/_astro/Bpa%20free%20compostable%20water-bottle.BloJxzFS.webp",
+        "https://www.sakrt.in/_astro/Bioplastic%20water-bottles.CBzr6v8u.webp"
       ],
-      "category": "Compostable & Biodegradable Packaging > Biodegradable Water Bottles",
-      "material": "100% Plant-Based Food-Grade Biopolymer (PLA)",
-      "keywords": "biodegradable water bottles, plastic bottles biodegradable, Eco water Bottles Mangalore, PLA water bottles, IS 17088 compliant bottles, CPCB certified biodegradable bottles",
+      "category": "Compostable Packaging > Biodegradable Water Bottles",
+      "material": "100% Plant-Based Food-Grade PLA (Polylactic Acid) Biopolymer",
+      "keywords": "Biodegradable water bottles, wholesale bioplastic water bottles, compostable bio water bottles, 100 ml bottles for events",
       "brand": {
         "@type": "Brand",
         "name": "SAKRT"
@@ -138,24 +142,25 @@ const schema = {
       "manufacturer": {
         "@id": "https://www.sakrt.in/#organization"
       },
-      "countryOfOrigin": {
-        "@type": "Country",
-        "name": "India"
-      },
       "audience": {
         "@type": "BusinessAudience",
-        "audienceType": "Hotels, Corporate Events, Hospitals, Educational Institutions, Offices, and Eco-Conscious Beverage Brands"
+        "audienceType": "Corporate Offices, Hotels, Resorts, Hospitals, Event Organizers, and Wholesale Buyers"
       },
       "additionalProperty": [
         {
           "@type": "PropertyValue",
           "name": "Certifications",
-          "value": "CPCB Approved, CIPET Tested, IS 17088, EN 13432, ASTM D6400 Compliant"
+          "value": "CPCB Approved, CIPET Tested, IS 17088 Compliant"
         },
         {
           "@type": "PropertyValue",
           "name": "Available Capacities",
-          "value": "250 ml, 500 ml, 750 ml, 1000 ml (Custom sizes available on bulk order)"
+          "value": "100 ml (Events), 250 ml, 500 ml, 750 ml, 1000 ml"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Food Safety",
+          "value": "BPA-Free, Non-Toxic, Phthalate-Free"
         },
         {
           "@type": "PropertyValue",
@@ -165,45 +170,20 @@ const schema = {
         {
           "@type": "PropertyValue",
           "name": "Temperature Suitability",
-          "value": "Cold and ambient-temperature beverages (up to 45°C)"
-        },
-        {
-          "@type": "PropertyValue",
-          "name": "Safety",
-          "value": "100% BPA-Free, Non-Toxic, Zero PET or Microplastics"
-        },
-        {
-          "@type": "PropertyValue",
-          "name": "Customization",
-          "value": "Custom bottle embossing, eco-friendly label printing, standard neck-ring compatibility, flexible B2B MOQs"
+          "value": "Cold and ambient-temperature water (up to 45°C)"
         }
-      ],
-      "offers": {
-        "@type": "Offer",
-        "url": "https://www.sakrt.in/compostable-product/biodegradable-water-bottles/",
-        "priceCurrency": "INR",
-        "availability": "https://schema.org/InStock",
-        "itemCondition": "https://schema.org/NewCondition",
-        "businessFunction": "http://purl.org/goodrelations/v1#Sell",
-        "seller": {
-          "@id": "https://www.sakrt.in/#organization"
-        },
-        "areaServed": {
-          "@type": "Country",
-          "name": "India"
-        }
-      }
+      ]
     }
   ]
 };
 ---
 
 <Layout 
-  title="Biodegradable Water Bottles Manufacturer & Supplier | SAKRT"
+  title="Biodegradable Water Bottles wholesale Supplier | SAKRT"
   canonical="https://www.sakrt.in/compostable-product/biodegradable-water-bottles/"
-  description="Source CPCB-certified, 100% plant-based biodegradable water bottles in bulk from SAKRT, Mangaluru. BPA-free, IS 17088-compliant PLA alternatives to plastic."
-  keywords="biodegradable water bottles, plastic bottles biodegradable, Eco water Bottles Mangalore, PLA water bottles, IS 17088 compliant bottles, CPCB certified biodegradable bottles"
-  schema={schema}
+  description="Order CPCB-certified, IS 17088-compliant biodegradable PLA water bottles in bulk from SAKRT, Mangaluru. BPA-free packaging for corporate, hotel & event supply."
+  keywords="Biodegradable water bottles, wholesale bioplastic water bottles, compostable bio water bottles, 100 ml bottles for events."
+  schema={productSchema}
 >
   <main>
     <BiodegradableWaterBottle/>
