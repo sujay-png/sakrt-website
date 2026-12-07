@@ -1,5 +1,6 @@
 // src/lib/wordpress.ts
 import blogKeywordsMap from '../data/blog-keywords.json';
+import { getProductUrl } from './products';
 
 interface WPGraphQLParams {
   query: string;
@@ -281,4 +282,118 @@ export async function submitToWordPressElementor(data: Record<string, any>) {
     console.error("[WordPress Elementor Form Sync Error]:", error);
     return { success: false, error: error?.message || "Unknown error" };
   }
+}
+
+const LEGACY_PAGE_ROUTE_MAP: Record<string, string> = {
+  "home": "/",
+  "about": "/about/",
+  "about-us": "/about/",
+  "contact": "/contact-us/",
+  "contact-us": "/contact-us/",
+  "shop": "/compostable-product/",
+  "products": "/compostable-product/",
+  "compostable-product": "/compostable-product/",
+  "faq": "/compostable-product/",
+  "our-certifications": "/our-certifications/",
+  "cpcb-certified-biodegradable-compostable-products": "/our-certifications/",
+  "media": "/media/",
+  "site-map": "/site-map/",
+  "blog": "/blog/",
+  "biodegradable-plastic-water-bottle": "/compostable-product/biodegradable-water-bottles/",
+  "biodegradable-water-bottles-mangalore": "/compostable-product/biodegradable-water-bottles/",
+  "eco-friendly-water-bottle-bangalore": "/compostable-product/biodegradable-water-bottles/",
+  "compostable-products-manufacturer-rajasthan": "/compostable-products-manufacturer-in-rajasthan/",
+};
+
+const PRODUCT_CATEGORY_SLUGS = new Set([
+  "carry-bags",
+  "compostable-films",
+  "compostable-pouches",
+  "food-packaging-boxes",
+]);
+
+const LEGACY_PRODUCT_SLUG_MAP: Record<string, string> = {
+  "carry-bags-india": "/compostable-product/carry-bag/",
+  "compostable-products-food-packing-container": "/compostable-product/food-container-box/",
+  "food-containers": "/compostable-product/food-container-box/",
+  "top-10-compostable-product-manufacturers-in-india-sakrt": "/blog/compostable-plastics/top-compostable-products-manufacturers-in-india/",
+};
+
+const BROKEN_BLOG_SLUG_MAP: Record<string, string> = {
+  "microplastics-and-their-impact-on-health-and-daily-life": "/blog/waste-management/microplastics-and-their-impact-on-health/",
+  "benefits-of-reducing-plastic-waste-for-business": "/blog/compostable-plastics/plastic-waste-reduction-for-business/",
+  "micro-plastic-biodegradable-products-compostable-packaging": "/blog/compostable-plastics/get-rid-from-microplastics/",
+  "compostable-bags-for-indian-environment": "/blog/compostable-plastics/compostable-carry-bags-in-india/",
+  "remove-single-use-plastic-impact-solutions": "/blog/waste-management/reduce-impact-of-single-use-plastic/",
+  "biodegradable-tablewares": "/blog/food-packaging/tableware-products-compostable-materials/",
+  "market-trends-driving-the-growth-of-compostable-materials": "/blog/compostable-plastics/compostable-materials-trends/",
+  "how-brands-are-going-green-with-certified-compostable-products-in-eco-friendly-packaging": "/blog/compostable-plastics/why-brands-choose-eco-friendly-compostable-packaging/",
+};
+
+/**
+ * Rewrites WordPress internal links in post HTML so every product, category,
+ * location, page, and blog link points to a valid Astro route with zero 404s.
+ */
+export function rewriteWordPressContentLinks(html: string): string {
+  if (!html) return "";
+
+  return html.replace(/href="([^"]+)"/gi, (match: string, url: string) => {
+    if (url.startsWith("http") && !url.includes("sakrt.in")) return match;
+    if (url.startsWith("#") || url.startsWith("mailto:") || url.startsWith("tel:")) return match;
+    if (url.includes("wp-content") || url.match(/\.(jpg|jpeg|png|webp|pdf|zip)$/i)) return match;
+
+    let path = url;
+    if (url.startsWith("http")) {
+      try {
+        path = new URL(url).pathname;
+      } catch {
+        return match;
+      }
+    } else {
+      path = path.split("?")[0].split("#")[0];
+    }
+
+    const segments = path.split("/").filter(Boolean);
+    if (segments.length === 0) return 'href="/"';
+
+    const firstSegment = segments[0].toLowerCase();
+    const lastSegment = segments[segments.length - 1].toLowerCase();
+
+    if (segments.length === 1 && LEGACY_PAGE_ROUTE_MAP[lastSegment]) {
+      return `href="${LEGACY_PAGE_ROUTE_MAP[lastSegment]}"`;
+    }
+
+    if (firstSegment === "compostable-product") {
+      if (segments.length === 1) return 'href="/compostable-product/"';
+      if (LEGACY_PRODUCT_SLUG_MAP[lastSegment]) {
+        return `href="${LEGACY_PRODUCT_SLUG_MAP[lastSegment]}"`;
+      }
+      if (PRODUCT_CATEGORY_SLUGS.has(lastSegment)) {
+        return `href="/compostable-product/${lastSegment}/"`;
+      }
+      return `href="${getProductUrl(lastSegment)}"`;
+    }
+
+    if (firstSegment.startsWith("compostable-products-manufacturer-in-")) {
+      return `href="/${firstSegment}/"`;
+    }
+
+    if (LEGACY_PAGE_ROUTE_MAP[lastSegment] && firstSegment !== "blog") {
+      return `href="${LEGACY_PAGE_ROUTE_MAP[lastSegment]}"`;
+    }
+
+    if (path.includes("category/")) {
+      return `href="/blog/category/${encodeURIComponent(lastSegment)}/"`;
+    }
+
+    if (BROKEN_BLOG_SLUG_MAP[lastSegment]) {
+      return `href="${BROKEN_BLOG_SLUG_MAP[lastSegment]}"`;
+    }
+
+    if (firstSegment === "blog" && segments.length >= 3) {
+      return `href="/blog/${segments[1].toLowerCase()}/${lastSegment}/"`;
+    }
+
+    return `href="/blog/${lastSegment}/"`;
+  });
 }

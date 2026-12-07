@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/Layout.astro';
-import { wpquery, getBlogUrl, slugifyCategory, getWordPressBlogKeywords } from '../../../lib/wordpress';
+import { wpquery, getBlogUrl, slugifyCategory, getWordPressBlogKeywords, rewriteWordPressContentLinks } from '../../../lib/wordpress';
 import CallToAction from '../../../components/Home/CallToAction.astro';
 
 Astro.response.headers.set('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
@@ -79,34 +79,8 @@ if (processedContent.includes('schema-faq-section') && !processedContent.include
   }
 }
 
-// Rewrite internal WordPress links to point to Astro frontend routes
-processedContent = processedContent.replace(/href="([^"]+)"/gi, (match: string, url: string) => {
-  // If it's an external link not containing sakrt.in, leave it alone
-  if (url.startsWith('http') && !url.includes('sakrt.in')) return match;
-  
-  // Ignore anchors, mailto, tel, and media files
-  if (url.startsWith('#') || url.startsWith('mailto:') || url.startsWith('tel:')) return match;
-  if (url.includes('wp-content') || url.match(/\.(jpg|jpeg|png|webp|pdf|zip)$/i)) return match;
-  
-  // Parse path
-  let path = url;
-  if (url.startsWith('http')) {
-    try { path = new URL(url).pathname; } catch(e) { return match; }
-  } else {
-    path = path.split('?')[0].split('#')[0]; // strip query strings/hashes from relative paths
-  }
-  
-  const segments = path.split('/').filter(Boolean);
-  if (segments.length === 0) return match;
-  const linkSlug = segments[segments.length - 1];
-  
-  const mainPages = ['about', 'contact', 'shop', 'products', 'faq', 'home'];
-  if (mainPages.includes(linkSlug)) return `href="/${linkSlug}/"`;
-  if (path.includes('category/')) return `href="/blog/${encodeURIComponent(linkSlug)}/"`;
-  
-  // By default, point to /blog/[slug]/ which redirects to the category URL
-  return `href="/blog/${linkSlug}/"`;
-});
+// Rewrite internal WordPress links to point to valid Astro frontend routes
+processedContent = rewriteWordPressContentLinks(processedContent);
 
 const postKeywords = getWordPressBlogKeywords(post);
 
