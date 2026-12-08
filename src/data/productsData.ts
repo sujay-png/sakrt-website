@@ -340,16 +340,37 @@ export const tablewareProducts = [
     longTitle:
       "Eco-Friendly Compostable Food Packaging Containers for Safe Sustainable Food Storage",
     aboutTitle: "About This Item",
-    aboutBullets: [
-      "Designed as food container box for eco-conscious businesses.",
-      "Safe for hot and cold foods without altering taste or quality.",
-      "Microwave- and freezer-safe for convenient food handling.",
-      "Fully compostable, ensuring easy and eco-friendly disposal.",
-      "Bio-seal coating compliant with ISO 17088 standards.",
-      "Hygienic clamshell design for secure food protection.",
-      "Leak-resistant structure ideal for gravies and sauces.",
-      "Odor-free and non-toxic for safe food contact.",
-      "Perfect for takeaway, delivery, and on-the-go meals.",
+    specificationsTitle: "About This Item",
+    aboutBullets: [],
+    specifications: [
+      {
+        label: "Material",
+        value: "Made from PLA (Polylactic Acid), a plant-based bioplastic derived from renewable resources like corn starch and sugarcane"
+      },
+      {
+        label: "Available Sizes",
+        value: "500 ml, 750 ml, 1000 ml - Single or Multi-Compartment"
+      },
+      {
+        label: "Temperature Safety",
+        value: "Microwave-safe & freezer-safe; handles hot meals (up to 120°C) and cold foods"
+      },
+      {
+        label: "Durability & Leak Resistance",
+        value: "Sturdy, heavy-duty, oil-proof, and leak-resistant for takeaway and delivery"
+      },
+      {
+        label: "Certifications & Safety",
+        value: "100% Food-Grade, CPCB Approved, CIPET Tested, IS 17088 / ASTM D6400 Compliant"
+      },
+      {
+        label: "Composting Time",
+        value: "90 to 180 days under composting conditions with zero microplastic residue"
+      },
+      {
+        label: "Customization & MOQ",
+        value: "Custom sizes, logo branding/embossing, and flexible bulk wholesale MOQs"
+      }
     ],
     ratingText: "BPA-free and non-toxic, safe for food delivering.",
     whyChooseTitle: "Why Compostable Food Packaging Containers?",
