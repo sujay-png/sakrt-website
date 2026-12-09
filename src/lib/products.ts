@@ -34,6 +34,12 @@ export const officialProductSlugMap: Record<string, string> = {
   "biodegradable water bottles": "biodegradable-water-bottles",
   "biodegradable water bottle": "biodegradable-water-bottles",
 
+  // 1b. Preform For Water Bottle
+  "preform-for-water-bottles": "preform-for-water-bottles",
+  "preform-for-water-bottle": "preform-for-water-bottles",
+  "preform for water bottles": "preform-for-water-bottles",
+  "preform for water bottle": "preform-for-water-bottles",
+
   // 2. Compostable Bags -> carry-bag
   "compostable-bag": "carry-bag",
   "compostable-bags": "carry-bag",

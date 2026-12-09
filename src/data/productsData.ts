@@ -1373,11 +1373,76 @@ export const pouchProducts = [
   },
 ];
 
+export const bottleProducts = [
+  {
+    name: "Compostable Preform for water bottles",
+    slug: "preform-for-water-bottles",
+    category: "biodegradable-water-bottles",
+    image: "/images/preform-for-water-bottles.webp",
+    subImages: [
+      "/images/preform-for-water-bottles-sub1.webp",
+      "/images/preform-for-water-bottles-sub2.webp",
+    ],
+    longTitle: "Preform For Water Bottle",
+    aboutTitle: "About This Item",
+    specificationsTitle: "Product Specifications",
+    aboutBullets: [],
+    specifications: [
+      {
+        label: "Product Name",
+        value: "Compostable Preform for water bottles"
+      },
+      {
+        label: "Material Composition",
+        value: "Bio-based, compostable material 100% BPA-free and food-grade"
+      },
+      {
+        label: "Optical & Physical Properties",
+        value: "Higher transparency, ultra-lightweight, and durable construction"
+      },
+      {
+        label: "Neck & Capping Design",
+        value: "Standard threaded neck ring with a premium finish and capping system"
+      },
+      {
+        label: "Sizes & Customization",
+        value: "Available in a variety of sizes, shapes, and forms for different bottle manufacturers"
+      },
+      {
+        label: "Product Compatibility",
+        value: "Carbonated and non-carbonated beverages (mineral water, juices, milk/dairy), condiments, food, and household products"
+      },
+      {
+        label: "Manufacturer",
+        value: "SAKRT - Brand of Envirly Innovations Pvt Ltd"
+      },
+    ],
+    ratingText: "BPA-free and food-grade, CPCB, CIPET & IS/ISO 17088 compliant.",
+    whyChooseTitle: "Why SAKRT for Water Bottle Preforms?",
+    whyChooseText: [
+      "From single-serve 200 ml hospitality bottles to family-pack 1 L and 2 L packaged drinking water, SAKRT’s 100% plant-based compostable bottle preforms are engineered for crystal clarity, structural strength, and reliable high-speed blow-moulding performance. Manufactured through precision injection moulding with strict quality controls, every BPA-free preform meets CPCB, CIPET, IS/ISO 17088, and food-grade norms for safe drinking water packaging."
+    ],
+    additionalDetailsTitle: "Range, Storage & Wholesale Enquiries",
+    additionalDetails: [
+      "Standard Product Range: We offer a wide variety of standard preform weights and thread sizes designed to fit standard capping and blowing equipment. Sample packs are available for testing compatibility with your production lines.",
+      "Storage & Handling: SAKRT’s plant-based PLA bottle preforms are engineered to remain structurally stable under standard warehouse conditions, eliminating the need for specialized temperature-controlled storage. Simply keep them in a clean, dry environment away from direct sunlight and excess heat to maintain optimal blow-moulding performance.",
+      "Wholesale MOQ & Custom Branding: Manufactured factory-direct in Kinnigoli, Mangaluru with flexible Minimum Order Quantities (MOQs) and custom bottle preforms (250 ml to 1000 ml)."
+    ],
+    usageApplications: [
+      "Mineral and packaged drinking water (200 ml to 2 L).",
+      "Juices, dairy, and carbonated or non-carbonated beverages.",
+      "Condiments, food, and household liquid packaging.",
+      "Hospitality, corporate, and commercial bottling lines."
+    ],
+  },
+];
+
 export const allProducts = [
   ...tablewareProducts,
   ...bagProducts,
   ...filmProducts,
   ...pouchProducts,
+  ...bottleProducts,
 ];
 
 const nurseryBagSchema = {
@@ -1697,6 +1762,12 @@ export const productSEOMap: Record<string, { title: string; desc: string; h1: st
     title: "Best Eco friendly biodegradable bottles | Disposable in 8 months",
     desc: "Choose eco friendly biodegradable bottles made from plant-based materials. Alternative to plastics bottles choose sustainable.",
     h1: "Best Eco friendly biodegradable bottles",
+  },
+  "preform-for-water-bottles": {
+    title: "Preform for water bottles | sakrt",
+    desc: "Looking for a water bottle preforms? Find reliable manufacturers in India for eco-friendly solutions. Choose sakrt for eco friendly packaging.",
+    keywords: "Preform for water bottle, compostable Preform for water bottle, Bio Compostable Bottle Preforms Manufacturers",
+    h1: "Preform For Water Bottle",
   },
   "carry-bag": {
     title: "Compostable Carry Bags Wholesale Manufacturer | Ask for Samples",
