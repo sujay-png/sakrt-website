@@ -59,6 +59,11 @@ export const tablewareProducts = [
       "/tableware/disposable-cup-sub3.webp",
       "/tableware/disposable-cup-sub4.webp",
     ],
+    configurationOptions: [
+      { category: "Coffee Lid", size: "80 mm", variant: "Hot/Cold Application", boxPacking: 2000 },
+      { category: "Coffee Lid", size: "90 mm", variant: "Hot/Cold Application", boxPacking: 2000 },
+      { category: "Straw Cut Flat Lid", size: "90 mm", variant: "Cold Application & Transparent", boxPacking: 2000 },
+    ],
     longTitle: "Disposable Cups, Eco-Friendly Beverage Solutions",
     aboutTitle: "About This Item",
     aboutBullets: [
@@ -109,6 +114,9 @@ export const tablewareProducts = [
       "/tableware/disposable-bowl-sub2.webp",
       "/tableware/disposable-bowl-sub3.webp",
       "/tableware/disposable-bowl-sub4.webp",
+    ],
+    configurationOptions: [
+      { category: "Paper Bowl Lid", size: "110 mm", variant: "Hot Application & Microwave Safe", boxPacking: 1000 },
     ],
     longTitle: "Eco Friendly Disposable Bowls For Plastic-Free Dining",
     aboutTitle: "About This Product",
@@ -337,6 +345,26 @@ export const tablewareProducts = [
       "/tableware/food-container-sub3.webp",
       "/tableware/food-container-sub4.webp",
     ],
+    configurationImages: {
+      "Rectangular Containers (With Lids)|180 ml": "/tableware/food-container-180ml.webp",
+      "Rectangular Containers (With Lids)|500 ml": "/tableware/food-container-500ml.webp",
+      "Rectangular Containers (With Lids)|750 ml": "/tableware/food-container-750ml.webp",
+      "Rectangular Containers (With Lids)|1000 ml": "/tableware/food-container-1000ml.webp",
+      "180 ml": "/tableware/food-container-180ml.webp",
+      "500 ml": "/tableware/food-container-500ml.webp",
+      "750 ml": "/tableware/food-container-750ml.webp",
+      "1000 ml": "/tableware/food-container-1000ml.webp",
+    },
+    configurationOptions: [
+      { category: "Rectangular Containers (With Lids)", size: "80 ml", variant: "Hot Application & Microwave Safe", boxPacking: 1500 },
+      { category: "Rectangular Containers (With Lids)", size: "180 ml", variant: "Hot Application & Microwave Safe", boxPacking: 1000 },
+      { category: "Rectangular Containers (With Lids)", size: "500 ml", variant: "Hot Application & Microwave Safe", boxPacking: 600 },
+      { category: "Rectangular Containers (With Lids)", size: "500 ml", variant: "Cold Application & Transparent", boxPacking: 600 },
+      { category: "Rectangular Containers (With Lids)", size: "750 ml", variant: "Hot Application & Microwave Safe", boxPacking: 600 },
+      { category: "Rectangular Containers (With Lids)", size: "750 ml", variant: "Cold Application & Transparent", boxPacking: 600 },
+      { category: "Rectangular Containers (With Lids)", size: "1000 ml", variant: "Hot Application & Microwave Safe", boxPacking: 600 },
+      { category: "Rectangular Containers (With Lids)", size: "1000 ml", variant: "Cold Application & Transparent", boxPacking: 600 },
+    ],
     longTitle:
       "Eco-Friendly Compostable Food Packaging Containers for Safe Sustainable Food Storage",
     aboutTitle: "About This Item",
@@ -349,7 +377,7 @@ export const tablewareProducts = [
       },
       {
         label: "Available Sizes",
-        value: "500 ml, 750 ml, 1000 ml - Single or Multi-Compartment"
+        value: "80 ml, 180 ml, 500 ml, 750 ml, 1000 ml"
       },
       {
         label: "Temperature Safety",
@@ -411,6 +439,67 @@ export const tablewareProducts = [
       "/tableware/Compostable cornstarch baggase bowls 350 ml.jpg",
       "/tableware/Compostable sugar cane baggase cornstarch bowls 350 ml.webp",
     ],
+    configurationImages: {
+      "Round Containers (With Lids)|Hot Application & Microwave Safe|300 ml": "/tableware/Baggase cornstarch bowls 350 ml.webp",
+      "Round Containers (With Lids)|Hot Application & Microwave Safe|500 ml": "/tableware/Baggase cornstarch bowls 350 ml.webp",
+      "Round Containers (With Lids)|Hot Application & Microwave Safe|750 ml": "/tableware/round-container-hot-750ml.webp",
+      "Round Containers (With Lids)|Hot Application & Microwave Safe|1000 ml": "/tableware/round-container-hot-1000ml.webp",
+      "Round Containers (With Lids)|Cold Application & Transparent|300 ml": "/tableware/round-container-cold-300-500ml.webp",
+      "Round Containers (With Lids)|Cold Application & Transparent|500 ml": "/tableware/round-container-cold-300-500ml.webp",
+      "Round Containers (With Lids)|Cold Application & Transparent|750 ml": "/tableware/round-container-cold-750ml.webp",
+      "Round Containers (With Lids)|Cold Application & Transparent|1000 ml": "/tableware/round-container-cold-1000ml.webp",
+    },
+    configurationGalleries: {
+      "Round Containers (With Lids)|Hot Application & Microwave Safe|300 ml": [
+        "/tableware/Baggase cornstarch bowls 350 ml.webp",
+        "/tableware/Compostable sugar cane baggase cornstarch bowls 350 ml.webp",
+        "/tableware/Biodegradable cornstarch bowls 350 ml.jpg",
+        "/tableware/Compostable cornstarch baggase bowls 350 ml.jpg",
+      ],
+      "Round Containers (With Lids)|Hot Application & Microwave Safe|500 ml": [
+        "/tableware/Baggase cornstarch bowls 350 ml.webp",
+        "/tableware/Compostable sugar cane baggase cornstarch bowls 350 ml.webp",
+        "/tableware/Biodegradable cornstarch bowls 350 ml.jpg",
+        "/tableware/Compostable cornstarch baggase bowls 350 ml.jpg",
+      ],
+      "Round Containers (With Lids)|Hot Application & Microwave Safe|750 ml": [
+        "/tableware/round-container-hot-750ml.webp",
+        "/tableware/round-container-hot-750ml-2.webp",
+      ],
+      "Round Containers (With Lids)|Hot Application & Microwave Safe|1000 ml": [
+        "/tableware/round-container-hot-1000ml.webp",
+        "/tableware/round-container-hot-1000ml-2.webp",
+      ],
+      "Round Containers (With Lids)|Cold Application & Transparent|300 ml": [
+        "/tableware/round-container-cold-300-500ml.webp",
+        "/tableware/round-container-cold-300-500ml-2.webp",
+      ],
+      "Round Containers (With Lids)|Cold Application & Transparent|500 ml": [
+        "/tableware/round-container-cold-300-500ml.webp",
+        "/tableware/round-container-cold-300-500ml-2.webp",
+      ],
+      "Round Containers (With Lids)|Cold Application & Transparent|750 ml": [
+        "/tableware/round-container-cold-750ml.webp",
+        "/tableware/round-container-cold-750ml-2.webp",
+        "/tableware/round-container-cold-750ml-3.webp",
+        "/tableware/round-container-cold-750ml-4.webp",
+        "/tableware/round-container-cold-750ml-5.webp",
+      ],
+      "Round Containers (With Lids)|Cold Application & Transparent|1000 ml": [
+        "/tableware/round-container-cold-1000ml.webp",
+        "/tableware/round-container-cold-1000ml-2.webp",
+      ],
+    },
+    configurationOptions: [
+      { category: "Round Containers (With Lids)", size: "300 ml", variant: "Hot Application & Microwave Safe", boxPacking: 600 },
+      { category: "Round Containers (With Lids)", size: "300 ml", variant: "Cold Application & Transparent", boxPacking: 600 },
+      { category: "Round Containers (With Lids)", size: "500 ml", variant: "Hot Application & Microwave Safe", boxPacking: 600 },
+      { category: "Round Containers (With Lids)", size: "500 ml", variant: "Cold Application & Transparent", boxPacking: 600 },
+      { category: "Round Containers (With Lids)", size: "750 ml", variant: "Hot Application & Microwave Safe", boxPacking: 600 },
+      { category: "Round Containers (With Lids)", size: "750 ml", variant: "Cold Application & Transparent", boxPacking: 600 },
+      { category: "Round Containers (With Lids)", size: "1000 ml", variant: "Hot Application & Microwave Safe", boxPacking: 600 },
+      { category: "Round Containers (With Lids)", size: "1000 ml", variant: "Cold Application & Transparent", boxPacking: 600 },
+    ],
     longTitle: "Eco-Friendly biodegradable bowl",
     aboutTitle: "About This Item",
     specificationsTitle: "About This Item",
@@ -422,7 +511,7 @@ export const tablewareProducts = [
       },
       {
         label: "Available Capacities",
-        value: "300 ml / 500 ml"
+        value: "300 ml, 500 ml, 750 ml, 1000 ml"
       },
       {
         label: "Dimensions",

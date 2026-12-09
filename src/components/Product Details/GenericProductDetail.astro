@@ -21,6 +21,14 @@ export interface ProductData {
   badges?: { id?: string; title: string; subtitle: string; svg: string }[];
   faqs?: { question: string; answer: string }[];
   hideCpcbBadge?: boolean;
+  configurationOptions?: {
+    category: string;
+    size: string;
+    variant: string;
+    boxPacking: number;
+  }[];
+  configurationImages?: Record<string, string>;
+  configurationGalleries?: Record<string, string[]>;
 }
 
 export interface Props {
@@ -63,6 +71,9 @@ const additionalDetails = productData?.additionalDetails || [];
 const usageApplicationsTitle = productData?.usageApplicationsTitle || "Usage Applications";
 const usageApplications = productData?.usageApplications || [];
 const hideCpcbBadge = productData?.hideCpcbBadge === true;
+const configurationOptions = productData?.configurationOptions || [];
+const configurationImages = productData?.configurationImages || {};
+const configurationGalleries = productData?.configurationGalleries || {};
 
 const defaultFeatureBadges = [
   {
@@ -124,7 +135,14 @@ const accordionItems = Astro.props.accordionItems || [
           <img src={productImage} alt={productName} class="main-image" id="productMainImage" />
         </div>
         {galleryImages.length > 1 && (
-          <div class="thumbnail-strip" role="list" aria-label={`${productName} gallery`}>
+          <div
+            class="thumbnail-strip"
+            id="productThumbnailStrip"
+            role="list"
+            aria-label={`${productName} gallery`}
+            data-default-gallery={JSON.stringify(galleryImages)}
+            data-product-name={productName}
+          >
             {galleryImages.map((imgSrc, idx) => (
               <button
                 type="button"
@@ -153,6 +171,32 @@ const accordionItems = Astro.props.accordionItems || [
             </div>
           ))}
         </div>
+
+        {configurationOptions.length > 0 && (
+          <section
+            class="product-options"
+            aria-labelledby="product-options-title"
+            data-options={JSON.stringify(configurationOptions)}
+            data-images={JSON.stringify(configurationImages)}
+            data-galleries={JSON.stringify(configurationGalleries)}
+            data-default-image={productImage}
+          >
+            <h2 id="product-options-title">Available variants and sizes</h2>
+            <div class="product-option-fields">
+              <label>
+                <span>Variant</span>
+                <select data-option-variant></select>
+              </label>
+              <label>
+                <span>Size</span>
+                <select data-option-size></select>
+              </label>
+            </div>
+            <div class="product-option-meta" aria-live="polite">
+              <p class="box-packing" data-option-packing></p>
+            </div>
+          </section>
+        )}
         
         {aboutBullets && aboutBullets.length > 0 && (
           <>
@@ -344,6 +388,64 @@ const accordionItems = Astro.props.accordionItems || [
     color: #111;
     margin-bottom: 1.5rem;
     word-break: break-word;
+  }
+
+  .product-options {
+    margin: 0 0 1.75rem;
+    padding: 1.25rem;
+    border: 1px solid #dcece1;
+    border-radius: 12px;
+    background: #f8fbf8;
+  }
+
+  .product-options h2 {
+    margin: 0 0 1rem;
+    color: #0d3d26;
+    font-size: 1.1rem;
+  }
+
+  .product-option-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .product-option-fields label {
+    display: grid;
+    gap: 0.4rem;
+    color: #254535;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .product-option-fields select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.65rem 2rem 0.65rem 0.75rem;
+    border: 1px solid #a9c2af;
+    border-radius: 7px;
+    background: #fff;
+    color: #173624;
+    font: inherit;
+  }
+
+  .product-option-meta {
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .box-packing {
+    margin: 0;
+    color: #315c40;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 640px) {
+    .product-option-fields {
+      grid-template-columns: 1fr;
+    }
   }
 
   @media (min-width: 768px) {
@@ -1111,7 +1213,7 @@ const accordionItems = Astro.props.accordionItems || [
     max-width: 480px;
   }
 
-  .thumbnail-btn {
+  .thumbnail-strip :global(.thumbnail-btn) {
     width: 76px;
     height: 76px;
     padding: 0;
@@ -1124,17 +1226,17 @@ const accordionItems = Astro.props.accordionItems || [
     flex-shrink: 0;
   }
 
-  .thumbnail-btn:hover {
+  .thumbnail-strip :global(.thumbnail-btn:hover) {
     border-color: #124022;
     transform: translateY(-1px);
   }
 
-  .thumbnail-btn.active {
+  .thumbnail-strip :global(.thumbnail-btn.active) {
     border-color: #124022;
     box-shadow: 0 0 0 1px #124022;
   }
 
-  .thumbnail-btn img {
+  .thumbnail-strip :global(.thumbnail-btn img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -1152,7 +1254,7 @@ const accordionItems = Astro.props.accordionItems || [
       gap: 0.5rem;
     }
 
-    .thumbnail-btn {
+    .thumbnail-strip :global(.thumbnail-btn) {
       width: 60px;
       height: 60px;
       border-radius: 10px;
@@ -1163,24 +1265,140 @@ const accordionItems = Astro.props.accordionItems || [
 <script>
   function initProductGallery() {
     const mainImg = document.getElementById('productMainImage') as HTMLImageElement | null;
-    const thumbBtns = document.querySelectorAll<HTMLButtonElement>('.thumbnail-btn');
-    if (!mainImg || thumbBtns.length === 0) return;
+    const strip = document.getElementById('productThumbnailStrip');
+    if (!mainImg || !strip || strip.dataset.initialized === 'true') return;
+    strip.dataset.initialized = 'true';
 
-    thumbBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const nextSrc = btn.dataset.image;
-        if (!nextSrc) return;
-        mainImg.src = nextSrc;
+    strip.addEventListener('click', (event) => {
+      const btn = (event.target as HTMLElement).closest<HTMLButtonElement>('.thumbnail-btn');
+      if (!btn || !strip.contains(btn)) return;
 
-        thumbBtns.forEach((b) => {
-          const isActive = b === btn;
-          b.classList.toggle('active', isActive);
-          b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-        });
+      const nextSrc = btn.dataset.image;
+      if (!nextSrc) return;
+      mainImg.src = nextSrc;
+
+      strip.querySelectorAll<HTMLButtonElement>('.thumbnail-btn').forEach((b) => {
+        const isActive = b === btn;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
       });
     });
   }
 
+  function renderThumbnailStrip(imagesList: string[]) {
+    const strip = document.getElementById('productThumbnailStrip');
+    if (!strip) return;
+
+    const productName = strip.dataset.productName || 'Product';
+    if (imagesList.length <= 1) {
+      strip.replaceChildren();
+      strip.hidden = true;
+      return;
+    }
+
+    strip.hidden = false;
+    strip.replaceChildren(
+      ...imagesList.map((imgSrc, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `thumbnail-btn ${idx === 0 ? 'active' : ''}`;
+        btn.dataset.image = imgSrc;
+        btn.setAttribute('aria-label', `View ${productName} image ${idx + 1}`);
+        btn.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
+
+        const img = document.createElement('img');
+        img.src = imgSrc;
+        img.alt = `${productName} view ${idx + 1}`;
+        img.loading = 'lazy';
+        btn.appendChild(img);
+        return btn;
+      })
+    );
+  }
+
+  function initProductOptions() {
+    document.querySelectorAll<HTMLElement>('.product-options[data-options]').forEach((container) => {
+      if (container.dataset.initialized === 'true') return;
+      container.dataset.initialized = 'true';
+
+      const options = JSON.parse(container.dataset.options || '[]') as {
+        category: string;
+        size: string;
+        variant: string;
+        boxPacking: number;
+      }[];
+      const images = JSON.parse(container.dataset.images || '{}') as Record<string, string>;
+      const galleries = JSON.parse(container.dataset.galleries || '{}') as Record<string, string[]>;
+      const defaultImage = container.dataset.defaultImage || '';
+      const strip = document.getElementById('productThumbnailStrip');
+      const defaultGallery = JSON.parse(strip?.dataset.defaultGallery || '[]') as string[];
+      const mainImg = document.getElementById('productMainImage') as HTMLImageElement | null;
+      const variantSelect = container.querySelector<HTMLSelectElement>('[data-option-variant]');
+      const sizeSelect = container.querySelector<HTMLSelectElement>('[data-option-size]');
+      const packingEl = container.querySelector<HTMLElement>('[data-option-packing]');
+      if (!variantSelect || !sizeSelect || !packingEl) return;
+
+      const populate = (select: HTMLSelectElement, values: string[], preferredValue?: string) => {
+        select.replaceChildren(...values.map((value) => new Option(value, value)));
+        if (preferredValue && values.includes(preferredValue)) {
+          select.value = preferredValue;
+        }
+      };
+
+      const update = (resetVariant = false) => {
+        const variantOptions = [...new Set(options.map((option) => option.variant))];
+        if (resetVariant || !variantOptions.includes(variantSelect.value)) {
+          populate(variantSelect, variantOptions);
+        }
+
+        const sizes = [
+          ...new Set(
+            options
+              .filter((option) => option.variant === variantSelect.value)
+              .map((option) => option.size)
+          ),
+        ].sort((a, b) => (parseFloat(a) || 0) - (parseFloat(b) || 0));
+        populate(sizeSelect, sizes, sizeSelect.value);
+
+        const selected = options.find(
+          (option) =>
+            option.variant === variantSelect.value && option.size === sizeSelect.value
+        );
+
+        packingEl.textContent = selected
+          ? `Box packing: ${selected.boxPacking.toLocaleString('en-IN')} pieces`
+          : '';
+
+        const variantImageKey = selected ? `${selected.category}|${selected.variant}|${selected.size}` : '';
+        const imageKey = selected ? `${selected.category}|${selected.size}` : '';
+        const nextGallery =
+          galleries[variantImageKey] ||
+          galleries[imageKey] ||
+          galleries[sizeSelect.value] ||
+          defaultGallery;
+        const nextMainImage =
+          images[variantImageKey] ||
+          images[imageKey] ||
+          images[sizeSelect.value] ||
+          nextGallery[0] ||
+          defaultImage;
+
+        if (mainImg && nextMainImage) {
+          mainImg.src = nextMainImage;
+        }
+        if (Object.keys(galleries).length > 0) {
+          renderThumbnailStrip(nextGallery);
+        }
+      };
+
+      variantSelect.addEventListener('change', () => update());
+      sizeSelect.addEventListener('change', () => update());
+      update(true);
+    });
+  }
+
   initProductGallery();
+  initProductOptions();
   document.addEventListener('astro:page-load', initProductGallery);
+  document.addEventListener('astro:page-load', initProductOptions);
 </script>
