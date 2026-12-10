@@ -162,6 +162,10 @@ export const tablewareProducts = [
       {
         label: "Supply & MOQ",
         value: "Factory-direct wholesale supply from Padmanoor, Kinnigoli, Mangaluru; flexible MOQs for restaurants, cloud kitchens, caterers, and events"
+      },
+      {
+        label: "Manufacturer",
+        value: "SAKRT - Brand of Envirly Innovations Pvt Ltd"
       }
     ],
     ratingText: "BPA-free and non-toxic, safe for serving food.",
@@ -333,6 +337,39 @@ export const tablewareProducts = [
       "/tableware/biodegradable-spoon-sub2.webp",
       "/tableware/biodegradable-spoon-sub3.webp",
     ],
+    aboutTitle: "About This Item",
+    specificationsTitle: "Product Specifications",
+    aboutBullets: [],
+    specifications: [
+      {
+        label: "Product Name",
+        value: "Compostable Spoon"
+      },
+      {
+        label: "Material Composition",
+        value: "Cornstarch and eco friendly PLA"
+      },
+      {
+        label: "Chemical & Dietary Safety",
+        value: "No Added PFAS, Gluten-Free"
+      },
+      {
+        label: "Thermal & Appliance Safety",
+        value: "Suitable for hot and cold food; Microwave safe; Dishwasher safe (reusable)"
+      },
+      {
+        label: "Certifications & Standards",
+        value: "CPCB Approved, CIPET Tested, and compliant with India's Plastic Waste Management Rules (IS 17088 / ASTM D6400 / EN 13432)"
+      },
+      {
+        label: "Composting Timeline",
+        value: "Within 180 days in a commercial composting facility"
+      },
+      {
+        label: "Shipping Packaging",
+        value: "Factory-direct wholesale supply from Padmanoor, Kinnigoli, Mangaluru; flexible MOQs for restaurants, cloud kitchens, caterers, and events"
+      },
+    ],
   },
   {
     name: "Compostable Food Container",
@@ -398,6 +435,10 @@ export const tablewareProducts = [
       {
         label: "Customization & MOQ",
         value: "Custom sizes, logo branding/embossing, and flexible bulk wholesale MOQs"
+      },
+      {
+        label: "Manufacturer",
+        value: "SAKRT - Brand of Envirly Innovations Pvt Ltd"
       }
     ],
     ratingText: "BPA-free and non-toxic, safe for food delivering.",
@@ -536,6 +577,10 @@ export const tablewareProducts = [
       {
         label: "Customization & Supply",
         value: "Custom sizes and brand printing available on bulk wholesale orders from SAKRT, Mangaluru"
+      },
+      {
+        label: "Manufacturer",
+        value: "SAKRT - Brand of Envirly Innovations Pvt Ltd"
       }
     ],
     ratingText: "BPA-free and non-toxic, safe for serving food.",
@@ -1410,7 +1455,7 @@ export const bottleProducts = [
       },
       {
         label: "Product Compatibility",
-        value: "Carbonated and non-carbonated beverages (mineral water, juices, milk/dairy), condiments, food, and household products"
+        value: "Suitable for use with still drinking water, whether packaged under cold or ambient conditions, provided the storage temperature remains below 30°C and the shelf life extends to approximately six months. "
       },
       {
         label: "Manufacturer",
@@ -1757,6 +1802,692 @@ const garmentBagsSchema = {
   }
 };
 
+const preformForWaterBottlesSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://www.sakrt.in/#organization",
+      "name": "SAKRT",
+      "url": "https://www.sakrt.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.sakrt.in/logo/footer-logo.webp"
+      },
+      "image": "https://www.sakrt.in/logo/footer-logo.webp",
+      "description": "CPCB-certified manufacturer and wholesale supplier of 100% plant-based compostable packaging and bioplastic bottle preforms in India.",
+      "telephone": "+91-7975310662",
+      "email": "hello@sakrt.in",
+      "hasMap": "https://share.google/RsRnI7qwqeBXrtp6z",
+      "priceRange": "₹₹",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "2-43(1), Kripam, Padmanoor, Kinnigoli",
+        "addressLocality": "Mangaluru",
+        "addressRegion": "Karnataka",
+        "postalCode": "574150",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 13.0645,
+        "longitude": 74.8465
+      },
+      "areaServed": [
+        { "@type": "City", "name": "Mangaluru" },
+        { "@type": "AdministrativeArea", "name": "Dakshina Kannada" },
+        { "@type": "AdministrativeArea", "name": "Udupi" },
+        { "@type": "State", "name": "Karnataka" },
+        { "@type": "Country", "name": "India" }
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "opens": "09:00",
+          "closes": "18:00"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/sakrt.in/",
+        "https://in.linkedin.com/company/sakrt",
+        "https://www.facebook.com/profile.php?id=61577490891210"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.sakrt.in/compostable-product/preform-for-water-bottles/#webpage",
+      "url": "https://www.sakrt.in/compostable-product/preform-for-water-bottles/",
+      "name": "Compostable Preforms for Water Bottles in India | SAKRT",
+      "description": "Source CPCB-certified, plant-based water bottle preforms in India from SAKRT. Durable, BPA-free PLA preforms for eco-friendly bottle manufacturing.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.sakrt.in/#website",
+        "url": "https://www.sakrt.in/",
+        "name": "SAKRT",
+        "publisher": {
+          "@id": "https://www.sakrt.in/#organization"
+        }
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://www.sakrt.in/images/preform-for-water-bottles-sub2.webp"
+      },
+      "breadcrumb": {
+        "@id": "https://www.sakrt.in/compostable-product/preform-for-water-bottles/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.sakrt.in/compostable-product/preform-for-water-bottles/#product"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.sakrt.in/compostable-product/preform-for-water-bottles/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.sakrt.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Compostable Products",
+          "item": "https://www.sakrt.in/compostable-product/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Compostable Preform for Water Bottles",
+          "item": "https://www.sakrt.in/compostable-product/preform-for-water-bottles/"
+        }
+      ]
+    },
+    {
+      "@type": "Product",
+      "@id": "https://www.sakrt.in/compostable-product/preform-for-water-bottles/#product",
+      "name": "Compostable Preform for Water Bottles",
+      "alternateName": "Bio Compostable PLA Water Bottle Preforms",
+      "description": "Source CPCB-certified, plant-based water bottle preforms in India from SAKRT. Durable, BPA-free PLA preforms for eco-friendly bottle manufacturing.",
+      "url": "https://www.sakrt.in/compostable-product/preform-for-water-bottles/",
+      "image": [
+        "https://www.sakrt.in/images/preform-for-water-bottles-sub2.webp"
+      ],
+      "category": "Bio Compostable Bottle Preforms",
+      "material": "100% Plant-Based Food-Grade PLA (Polylactic Acid)",
+      "keywords": "Preform for water bottle, compostable Preform for water bottle, Bio Compostable Bottle Preforms Manufacturers",
+      "brand": {
+        "@type": "Brand",
+        "name": "SAKRT"
+      },
+      "manufacturer": {
+        "@id": "https://www.sakrt.in/#organization"
+      },
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Water Bottling Plants, Beverage Manufacturers, Hospitality Suppliers, and Wholesale Packaging Buyers in India"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Certification",
+          "value": "CPCB Certified, IS/ISO 17088 Compliant"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Safety",
+          "value": "100% BPA-Free, Food-Grade, Non-Toxic"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Application",
+          "value": "Eco-Friendly Water Bottle Blow-Moulding Manufacturing"
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.sakrt.in/compostable-product/preform-for-water-bottles/",
+        "priceCurrency": "INR",
+        "price": "2.50",
+        "priceValidUntil": "2027-12-31",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "seller": {
+          "@id": "https://www.sakrt.in/#organization"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "India"
+        }
+      }
+    }
+  ]
+};
+
+const carryBagSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://www.sakrt.in/#organization",
+      "name": "SAKRT",
+      "alternateName": "SAKRT Compostable Packaging",
+      "url": "https://www.sakrt.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://www.sakrt.in/#logo",
+        "url": "https://www.sakrt.in/logo/footer-logo.webp"
+      },
+      "image": "https://www.sakrt.in/logo/footer-logo.webp",
+      "description": "CPCB-certified manufacturer and wholesale supplier of 100% compostable carry bags, biodegradable bags, and bioplastic packaging solutions in Mangaluru, Karnataka.",
+      "telephone": "+91-7975310662",
+      "email": "hello@sakrt.in",
+      "priceRange": "₹₹",
+      "hasMap": "https://share.google/RsRnI7qwqeBXrtp6z",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "2-43(1), Kripam, Padmanoor, Kinnigoli",
+        "addressLocality": "Mangaluru",
+        "addressRegion": "Karnataka",
+        "postalCode": "574150",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 13.0645,
+        "longitude": 74.8465
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "opens": "09:00",
+          "closes": "18:00"
+        }
+      ],
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Mangaluru"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Dakshina Kannada"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Udupi"
+        },
+        {
+          "@type": "State",
+          "name": "Karnataka"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/sakrt.in/",
+        "https://in.linkedin.com/company/sakrt",
+        "https://www.facebook.com/profile.php?id=61577490891210"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.sakrt.in/#website",
+      "url": "https://www.sakrt.in/",
+      "name": "SAKRT",
+      "publisher": {
+        "@id": "https://www.sakrt.in/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.sakrt.in/compostable-product/carry-bag/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.sakrt.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Compostable Products",
+          "item": "https://www.sakrt.in/compostable-product/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Compostable Carry Bags",
+          "item": "https://www.sakrt.in/compostable-product/carry-bag/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.sakrt.in/compostable-product/carry-bag/#webpage",
+      "url": "https://www.sakrt.in/compostable-product/carry-bag/",
+      "name": "Compostable Carry Bags Wholesale Manufacturer | Ask for Samples",
+      "description": "Buy CPCB-approved compostable carry bags in bulk directly from manufacturer. Ideal for retail, grocery, & e-commerce businesses. Request a free sample now!",
+      "keywords": "Wholesale carry bags mangalore, Biodegradable carry bags, bioplastic bags",
+      "isPartOf": {
+        "@id": "https://www.sakrt.in/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://www.sakrt.in/compostable-bags/carry-bag-sub1.webp"
+      },
+      "breadcrumb": {
+        "@id": "https://www.sakrt.in/compostable-product/carry-bag/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.sakrt.in/compostable-product/carry-bag/#service"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.sakrt.in/compostable-product/carry-bag/#service",
+      "name": "CPCB-Approved Compostable Carry Bags Wholesale Supply",
+      "alternateName": "Biodegradable Carry Bags & Bioplastic Shopping Bags",
+      "serviceType": "Compostable Carry Bags Manufacturing & Bulk Supply",
+      "category": "Compostable Carry Bags & Bioplastic Packaging",
+      "description": "Buy CPCB-approved compostable carry bags in bulk directly from manufacturer. Ideal for retail, grocery, & e-commerce businesses. Request a free sample now!",
+      "url": "https://www.sakrt.in/compostable-product/carry-bag/",
+      "image": "https://www.sakrt.in/compostable-bags/carry-bag-sub1.webp",
+      "brand": {
+        "@type": "Brand",
+        "name": "SAKRT"
+      },
+      "provider": {
+        "@id": "https://www.sakrt.in/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Mangaluru"
+        },
+        {
+          "@type": "State",
+          "name": "Karnataka"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ],
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Retail Stores, Supermarkets, Grocery Stores, E-Commerce Brands, and Wholesale Buyers"
+      }
+    }
+  ]
+};
+
+const lidBowlsSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://www.sakrt.in/#organization",
+      "name": "SAKRT",
+      "alternateName": "SAKRT Compostable Packaging",
+      "url": "https://www.sakrt.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://www.sakrt.in/#logo",
+        "url": "https://www.sakrt.in/logo/footer-logo.webp"
+      },
+      "image": "https://www.sakrt.in/logo/footer-logo.webp",
+      "description": "CPCB-certified manufacturer and wholesale supplier of 100% compostable tableware, biodegradable food parcel bowls with lids, and eco-friendly packaging in Mangaluru, Karnataka.",
+      "telephone": "+91-7975310662",
+      "email": "hello@sakrt.in",
+      "priceRange": "₹₹",
+      "hasMap": "https://share.google/RsRnI7qwqeBXrtp6z",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "2-43(1), Kripam, Padmanoor, Kinnigoli",
+        "addressLocality": "Mangaluru",
+        "addressRegion": "Karnataka",
+        "postalCode": "574150",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 13.0645,
+        "longitude": 74.8465
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "opens": "09:00",
+          "closes": "18:00"
+        }
+      ],
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Mangaluru"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Dakshina Kannada"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Udupi"
+        },
+        {
+          "@type": "State",
+          "name": "Karnataka"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/sakrt.in/",
+        "https://in.linkedin.com/company/sakrt",
+        "https://www.facebook.com/profile.php?id=61577490891210"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.sakrt.in/#website",
+      "url": "https://www.sakrt.in/",
+      "name": "SAKRT",
+      "publisher": {
+        "@id": "https://www.sakrt.in/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.sakrt.in/compostable-product/compostable-lid-bowls/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.sakrt.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Compostable Products",
+          "item": "https://www.sakrt.in/compostable-product/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Compostable Bowls with Lids",
+          "item": "https://www.sakrt.in/compostable-product/compostable-lid-bowls/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.sakrt.in/compostable-product/compostable-lid-bowls/#webpage",
+      "url": "https://www.sakrt.in/compostable-product/compostable-lid-bowls/",
+      "name": "Biodegradable Bowl With Lid | 100% Eco-friendly Product",
+      "description": "Biodegradable bowl with lid made from 100% eco-friendly, plant-based materials. Durable, leak-proof, and compostable ideal for takeout, delivery, and events.",
+      "keywords": "compostable bowls with lids, Biodegradable food parcel bowls wholesale",
+      "isPartOf": {
+        "@id": "https://www.sakrt.in/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://www.sakrt.in/tableware/Baggase%20cornstarch%20bowls%20350%20ml.webp"
+      },
+      "breadcrumb": {
+        "@id": "https://www.sakrt.in/compostable-product/compostable-lid-bowls/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.sakrt.in/compostable-product/compostable-lid-bowls/#service"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.sakrt.in/compostable-product/compostable-lid-bowls/#service",
+      "name": "Biodegradable Bowls with Lids (Wholesale Food Parcel Bowls)",
+      "alternateName": "100% Compostable Bagasse & Cornstarch Bowls with Lids",
+      "serviceType": "Compostable Food Parcel Bowls Manufacturing & Wholesale Supply",
+      "category": "Compostable Tableware & Food Takeaway Packaging",
+      "description": "Biodegradable bowl with lid made from 100% eco-friendly, plant-based materials. Durable, leak-proof, and compostable ideal for takeout, delivery, and events.",
+      "url": "https://www.sakrt.in/compostable-product/compostable-lid-bowls/",
+      "image": "https://www.sakrt.in/tableware/Baggase%20cornstarch%20bowls%20350%20ml.webp",
+      "brand": {
+        "@type": "Brand",
+        "name": "SAKRT"
+      },
+      "provider": {
+        "@id": "https://www.sakrt.in/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Mangaluru"
+        },
+        {
+          "@type": "State",
+          "name": "Karnataka"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ],
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Restaurants, Cloud Kitchens, Hotels, Catering Services, Food Delivery Brands, and Wholesale Buyers"
+      }
+    }
+  ]
+};
+
+const bowlsSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://www.sakrt.in/#organization",
+      "name": "SAKRT",
+      "alternateName": "SAKRT Compostable Packaging",
+      "url": "https://www.sakrt.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://www.sakrt.in/#logo",
+        "url": "https://www.sakrt.in/logo/footer-logo.webp"
+      },
+      "image": "https://www.sakrt.in/logo/footer-logo.webp",
+      "description": "CPCB-certified manufacturer and wholesale supplier of 100% compostable tableware, eco-friendly disposable bowls, carry bags, and biodegradable packaging solutions in Mangaluru, Karnataka.",
+      "telephone": "+91-7975310662",
+      "email": "hello@sakrt.in",
+      "priceRange": "₹₹",
+      "hasMap": "https://share.google/RsRnI7qwqeBXrtp6z",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "2-43(1), Kripam, Padmanoor, Kinnigoli",
+        "addressLocality": "Mangaluru",
+        "addressRegion": "Karnataka",
+        "postalCode": "574150",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 13.0645,
+        "longitude": 74.8465
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "opens": "09:00",
+          "closes": "18:00"
+        }
+      ],
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Mangaluru"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Dakshina Kannada"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Udupi"
+        },
+        {
+          "@type": "State",
+          "name": "Karnataka"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/sakrt.in/",
+        "https://in.linkedin.com/company/sakrt",
+        "https://www.facebook.com/profile.php?id=61577490891210"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.sakrt.in/#website",
+      "url": "https://www.sakrt.in/",
+      "name": "SAKRT",
+      "publisher": {
+        "@id": "https://www.sakrt.in/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.sakrt.in/compostable-product/bowls/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.sakrt.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Compostable Products",
+          "item": "https://www.sakrt.in/compostable-product/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Compostable Bowls",
+          "item": "https://www.sakrt.in/compostable-product/bowls/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.sakrt.in/compostable-product/bowls/#webpage",
+      "url": "https://www.sakrt.in/compostable-product/bowls/",
+      "name": "Eco-friendly Disposable Bowls | 100% Compostable Bowls",
+      "description": "Eco friendly disposable bowls from plant-based materials are perfect for eco-conscious homes, parties, or businesses.",
+      "keywords": "Eco-friendly Disposable Bowls, Biodegradable bowls",
+      "isPartOf": {
+        "@id": "https://www.sakrt.in/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://www.sakrt.in/tableware/disposable-bowl-main.webp"
+      },
+      "breadcrumb": {
+        "@id": "https://www.sakrt.in/compostable-product/bowls/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.sakrt.in/compostable-product/bowls/#service"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.sakrt.in/compostable-product/bowls/#service",
+      "name": "Eco-friendly Disposable Bowls | 100% Compostable Bowls",
+      "alternateName": "Biodegradable Disposable Bowls & Plant-Based Tableware",
+      "serviceType": "100% Compostable & Biodegradable Disposable Bowls Supply",
+      "category": "Compostable Tableware & Eco-Friendly Disposable Bowls",
+      "description": "Eco friendly disposable bowls from plant-based materials are perfect for eco-conscious homes, parties, or businesses.",
+      "url": "https://www.sakrt.in/compostable-product/bowls/",
+      "image": "https://www.sakrt.in/tableware/disposable-bowl-main.webp",
+      "brand": {
+        "@type": "Brand",
+        "name": "SAKRT"
+      },
+      "provider": {
+        "@id": "https://www.sakrt.in/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Mangaluru"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Dakshina Kannada"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Udupi"
+        },
+        {
+          "@type": "State",
+          "name": "Karnataka"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ],
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Eco-Conscious Homes, Party & Event Organizers, Restaurants, Cloud Kitchens, Caterers, and Wholesale Buyers"
+      }
+    }
+  ]
+};
+
 export const productSEOMap: Record<string, { title: string; desc: string; h1: string; keywords?: string; schema?: Record<string, any> }> = {
   "biodegradable-water-bottles": {
     title: "Best Eco friendly biodegradable bottles | Disposable in 8 months",
@@ -1764,22 +2495,25 @@ export const productSEOMap: Record<string, { title: string; desc: string; h1: st
     h1: "Best Eco friendly biodegradable bottles",
   },
   "preform-for-water-bottles": {
-    title: "Preform for water bottles | sakrt",
-    desc: "Looking for a water bottle preforms? Find reliable manufacturers in India for eco-friendly solutions. Choose sakrt for eco friendly packaging.",
+    title: "Compostable Preforms for Water Bottles in India | SAKRT",
+    desc: "Source CPCB-certified, plant-based water bottle preforms in India from SAKRT. Durable, BPA-free PLA preforms for eco-friendly bottle manufacturing.",
     keywords: "Preform for water bottle, compostable Preform for water bottle, Bio Compostable Bottle Preforms Manufacturers",
     h1: "Preform For Water Bottle",
+    schema: preformForWaterBottlesSchema,
   },
   "carry-bag": {
     title: "Compostable Carry Bags Wholesale Manufacturer | Ask for Samples",
     desc: "Buy CPCB-approved compostable carry bags in bulk directly from manufacturer. Ideal for retail, grocery, & e-commerce businesses. Request a free sample now!",
     h1: "Eco-Friendly carry bag for Shopping, Food, and Everyday Use",
     keywords: "Wholesale carry bags mangalore, Biodegradable carry bags, bioplastic bags",
+    schema: carryBagSchema,
   },
   "compostable-bag": {
     title: "Compostable Carry Bags Wholesale Manufacturer | Ask for Samples",
     desc: "Buy CPCB-approved compostable carry bags in bulk directly from manufacturer. Ideal for retail, grocery, & e-commerce businesses. Request a free sample now!",
     h1: "Eco-Friendly carry bag for Shopping, Food, and Everyday Use",
     keywords: "Wholesale carry bags mangalore, Biodegradable carry bags, bioplastic bags",
+    schema: carryBagSchema,
   },
   "agriculture-mulch-films": {
     title: "mulch film roll | Mulch Rolling Films | 100% Compostable",
@@ -1842,12 +2576,14 @@ export const productSEOMap: Record<string, { title: string; desc: string; h1: st
     desc: "Eco friendly disposable bowls from plant-based materials are perfect for eco-conscious homes, parties, or businesses.",
     h1: "Eco Friendly Disposable Bowls For Plastic-Free Dining",
     keywords: "Eco friendly Disposable Bowls, Biodegradable bowls",
+    schema: bowlsSchema,
   },
   "compostable-bowl": {
     title: "Eco friendly Disposable Bowls | 100% Compostable Bowls",
     desc: "Eco friendly disposable bowls from plant-based materials are perfect for eco-conscious homes, parties, or businesses.",
     h1: "Eco Friendly Disposable Bowls For Plastic-Free Dining",
     keywords: "Eco friendly Disposable Bowls, Biodegradable bowls",
+    schema: bowlsSchema,
   },
   "pet-poop-bags": {
     title: "Pet poop bags | 100% Compostable Product | Poop bags",
@@ -1873,16 +2609,22 @@ export const productSEOMap: Record<string, { title: string; desc: string; h1: st
     title: "Biodegradable Bowl With Lid | 100% Eco-friendly Product",
     desc: "Biodegradable bowl with lid made from 100% eco-friendly, plant-based materials. Durable, leak-proof, and compostable ideal for takeout, delivery, and events.",
     h1: "Biodegradable bowl with lid",
+    keywords: "compostable bowls with lids, Biodegradable food parcel bowls wholesale",
+    schema: lidBowlsSchema,
   },
   "compostable-lid-bowls": {
     title: "Biodegradable Bowl With Lid | 100% Eco-friendly Product",
     desc: "Biodegradable bowl with lid made from 100% eco-friendly, plant-based materials. Durable, leak-proof, and compostable ideal for takeout, delivery, and events.",
     h1: "Biodegradable Bowl With Lid",
+    keywords: "compostable bowls with lids, Biodegradable food parcel bowls wholesale",
+    schema: lidBowlsSchema,
   },
   "compostable-dona-bowl": {
     title: "Biodegradable Bowl With Lid | 100% Eco-friendly Product",
     desc: "Biodegradable bowl with lid made from 100% eco-friendly, plant-based materials. Durable, leak-proof, and compostable ideal for takeout, delivery, and events.",
     h1: "Eco-Friendly Biodegradable Bowl",
+    keywords: "compostable bowls with lids, Biodegradable food parcel bowls wholesale",
+    schema: lidBowlsSchema,
   },
   "spoons": {
     title: "Biodegradable spoons | 100% compostable | Ask for samples",

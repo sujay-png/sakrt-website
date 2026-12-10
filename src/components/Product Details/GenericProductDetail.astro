@@ -1342,6 +1342,7 @@ const accordionItems = Astro.props.accordionItems || [
       const productNameInput = document.getElementById('productName') as HTMLInputElement | null;
       const selectedVariantInput = document.getElementById('selectedVariant') as HTMLInputElement | null;
       const selectedSizeInput = document.getElementById('selectedSize') as HTMLInputElement | null;
+      const selectedBoxPackingInput = document.getElementById('selectedBoxPacking') as HTMLInputElement | null;
       const bulkOrderLink = document.querySelector<HTMLAnchorElement>('[data-bulk-order-link]');
       if (!variantSelect || !sizeSelect || !packingEl) return;
 
@@ -1405,8 +1406,10 @@ const accordionItems = Astro.props.accordionItems || [
         }
 
         if (selected) {
+          const boxPackingText = `${selected.boxPacking.toLocaleString('en-IN')} pieces`;
           if (selectedVariantInput) selectedVariantInput.value = selected.variant;
           if (selectedSizeInput) selectedSizeInput.value = selected.size;
+          if (selectedBoxPackingInput) selectedBoxPackingInput.value = boxPackingText;
           if (productNameInput && productNameInput.dataset.userEdited !== 'true') {
             productNameInput.value = `${baseProductName} (${selected.variant} - ${selected.size})`;
           }
@@ -1415,6 +1418,7 @@ const accordionItems = Astro.props.accordionItems || [
               product: baseProductName,
               variant: selected.variant,
               size: selected.size,
+              boxPacking: boxPackingText,
             });
             bulkOrderLink.href = `/contact-us/?${params.toString()}`;
           }

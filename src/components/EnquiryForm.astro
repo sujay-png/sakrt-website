@@ -64,6 +64,7 @@ const { productName = "" } = Astro.props;
             />
             <input type="hidden" id="selectedVariant" name="selected_variant" value="" />
             <input type="hidden" id="selectedSize" name="selected_size" value="" />
+            <input type="hidden" id="selectedBoxPacking" name="selected_box_packing" value="" />
         </div>
 
         <div class="input-group">
@@ -320,6 +321,9 @@ const { productName = "" } = Astro.props;
         const selectedSize =
             (document.getElementById("selectedSize") as HTMLInputElement | null)
                 ?.value || "";
+        const selectedBoxPacking =
+            (document.getElementById("selectedBoxPacking") as HTMLInputElement | null)
+                ?.value || "";
         const itemQuantity = (
             document.getElementById("itemQuantity") as HTMLInputElement
         ).value;
@@ -343,6 +347,7 @@ const { productName = "" } = Astro.props;
             productName,
             variant: selectedVariant,
             size: selectedSize,
+            box_packing: selectedBoxPacking,
             item_quantity: itemQuantity,
             itemQuantity,
             message,
@@ -358,6 +363,7 @@ const { productName = "" } = Astro.props;
             `*Product:* ${productName}\n` +
             (selectedVariant ? `*Variant:* ${selectedVariant}\n` : "") +
             (selectedSize ? `*Size:* ${selectedSize}\n` : "") +
+            (selectedBoxPacking ? `*Box Packing:* ${selectedBoxPacking}\n` : "") +
             `*Quantity:* ${itemQuantity}\n` +
             `*Message:* ${message}`;
 

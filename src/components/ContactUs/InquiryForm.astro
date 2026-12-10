@@ -269,6 +269,7 @@
     const paramProduct = searchParams.get("product") || "";
     const paramVariant = searchParams.get("variant") || "";
     const paramSize = searchParams.get("size") || "";
+    const paramBoxPacking = searchParams.get("boxPacking") || "";
     const productNameField = document.getElementById(
       "product_name",
     ) as HTMLInputElement | null;
@@ -350,6 +351,7 @@
           product_name,
           variant: paramVariant,
           size: paramSize,
+          box_packing: paramBoxPacking,
           item_quantity,
           message,
         };
@@ -364,6 +366,7 @@
           `*Product:* ${product_name}\n` +
           (paramVariant ? `*Variant:* ${paramVariant}\n` : "") +
           (paramSize ? `*Size:* ${paramSize}\n` : "") +
+          (paramBoxPacking ? `*Box Packing:* ${paramBoxPacking}\n` : "") +
           `*Quantity:* ${item_quantity}\n` +
           `*Message:* ${message}`;
 

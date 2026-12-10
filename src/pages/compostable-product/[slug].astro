@@ -34,12 +34,20 @@ export function getStaticPaths() {
     "eco-friendly-round-plate": "compostable-food-plates",
   };
 
+  const getRelatedProducts = (product: (typeof allProducts)[number]) => {
+    const sameCategory = allProducts.filter(
+      (p) => p.category === product.category && p.slug !== product.slug
+    );
+    const otherProducts = allProducts.filter(
+      (p) => p.category !== product.category && p.slug !== product.slug
+    );
+    return [...sameCategory, ...otherProducts].slice(0, 4);
+  };
+
   const productPaths = allProducts
     .filter((product) => product.slug !== "biodegradable-water-bottles")
     .map((product) => {
-      const relatedProducts = allProducts
-        .filter((p) => p.category === product.category && p.slug !== product.slug)
-        .slice(0, 4);
+      const relatedProducts = getRelatedProducts(product);
 
       return {
         params: { slug: product.slug },
@@ -51,9 +59,7 @@ export function getStaticPaths() {
     .map(([aliasSlug, targetSlug]) => {
       const product = allProducts.find((p) => p.slug === targetSlug);
       if (!product) return null;
-      const relatedProducts = allProducts
-        .filter((p) => p.category === product.category && p.slug !== product.slug)
-        .slice(0, 4);
+      const relatedProducts = getRelatedProducts(product);
 
       return {
         params: { slug: aliasSlug },
