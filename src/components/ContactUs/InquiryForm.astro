@@ -265,6 +265,20 @@
     ) as HTMLFormElement | null;
     if (!form) return;
 
+    const searchParams = new URLSearchParams(window.location.search);
+    const paramProduct = searchParams.get("product") || "";
+    const paramVariant = searchParams.get("variant") || "";
+    const paramSize = searchParams.get("size") || "";
+    const productNameField = document.getElementById(
+      "product_name",
+    ) as HTMLInputElement | null;
+    if (productNameField && (paramProduct || paramVariant || paramSize)) {
+      const details = [paramVariant, paramSize].filter(Boolean).join(" - ");
+      productNameField.value = details
+        ? `${paramProduct} (${details})`.trim()
+        : paramProduct;
+    }
+
     // Cast NodeList items to HTMLInputElement | HTMLTextAreaElement
     const inputs = form.querySelectorAll<
       HTMLInputElement | HTMLTextAreaElement
@@ -334,6 +348,8 @@
           company,
           email,
           product_name,
+          variant: paramVariant,
+          size: paramSize,
           item_quantity,
           message,
         };
@@ -346,6 +362,8 @@
           `*Company:* ${company}\n` +
           `*Email:* ${email}\n` +
           `*Product:* ${product_name}\n` +
+          (paramVariant ? `*Variant:* ${paramVariant}\n` : "") +
+          (paramSize ? `*Size:* ${paramSize}\n` : "") +
           `*Quantity:* ${item_quantity}\n` +
           `*Message:* ${message}`;
 

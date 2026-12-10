@@ -10,6 +10,8 @@ async function sendEmailNotification(data: Record<string, any>) {
   const company = data.company || data.companyName || '-';
   const email = data.email || data.businessEmail || '-';
   const product = data.product_name || data.productName || '-';
+  const variant = data.variant || data.selected_variant || '';
+  const size = data.size || data.selected_size || '';
   const quantity = data.item_quantity || data.itemQuantity || '-';
   const message = data.message || '-';
   const formType = data.form_type === 'popup' ? 'Product Bulk Supply Inquiry' : 'Contact Us Inquiry';
@@ -48,6 +50,8 @@ async function sendEmailNotification(data: Record<string, any>) {
               <p style="margin: 0 0 4px 0;"><strong>Phone :</strong> ${phone}</p>
               <p style="margin: 0 0 4px 0;"><strong>Company:</strong> ${company}</p>
               <p style="margin: 0 0 4px 0;"><strong>Product Name:</strong> ${product}</p>
+              ${variant ? `<p style="margin: 0 0 4px 0;"><strong>Variant:</strong> ${variant}</p>` : ''}
+              ${size ? `<p style="margin: 0 0 4px 0;"><strong>Size:</strong> ${size}</p>` : ''}
               <p style="margin: 0 0 4px 0;"><strong>Quantity:</strong> ${quantity}</p>
               <p style="margin: 0 0 16px 0;"><strong>Message:</strong> ${message}</p>
               
@@ -59,7 +63,7 @@ async function sendEmailNotification(data: Record<string, any>) {
               <p style="margin: 0 0 4px 0; color: #374151;"><strong>Submission Source:</strong> ${formType}</p>
             </div>
           `,
-          text: `Name: ${name}\nEmail: ${email}\nPhone : ${phone}\nCompany: ${company}\nProduct Name: ${product}\nQuantity: ${quantity}\nMessage: ${message}\n\n---\n\nDate: ${formattedDate}\nTime: ${formattedTime}\nPage URL: https://sakrt.in\nSubmission Source: ${formType}`,
+          text: `Name: ${name}\nEmail: ${email}\nPhone : ${phone}\nCompany: ${company}\nProduct Name: ${product}\n${variant ? `Variant: ${variant}\n` : ''}${size ? `Size: ${size}\n` : ''}Quantity: ${quantity}\nMessage: ${message}\n\n---\n\nDate: ${formattedDate}\nTime: ${formattedTime}\nPage URL: https://sakrt.in\nSubmission Source: ${formType}`,
         }),
       });
 

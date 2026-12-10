@@ -5,6 +5,7 @@ import RelatedProducts from '../Shared/RelatedProducts.astro';
 import ModernFAQ from '../Shared/ModernFAQ.astro';
 
 export interface ProductData {
+  name?: string;
   longTitle?: string;
   subImages?: string[];
   aboutTitle?: string;
@@ -180,6 +181,7 @@ const accordionItems = Astro.props.accordionItems || [
             data-images={JSON.stringify(configurationImages)}
             data-galleries={JSON.stringify(configurationGalleries)}
             data-default-image={productImage}
+            data-base-product={productData?.name || productName}
           >
             <h2 id="product-options-title">Available variants and sizes</h2>
             <div class="product-option-fields">
@@ -252,7 +254,7 @@ const accordionItems = Astro.props.accordionItems || [
 
         <div class="product-action-buttons">
           <a href="#bulk-order-form" class="btn-primary">ENQUIRE NOW</a>
-          <a href="/contact-us/" class="btn-secondary">ORDER IN BULK</a>
+          <a href="/contact-us/" class="btn-secondary" data-bulk-order-link data-base-product={productData?.name || productName}>ORDER IN BULK</a>
         </div>
 
         <!-- Trust Badges Row -->
@@ -320,7 +322,7 @@ const accordionItems = Astro.props.accordionItems || [
       <p class="section-subtitle text-center">Reach out for bulk orders, custom branding, or distribution partnerships.</p>
       
       <div class="form-wrapper">
-        <EnquiryForm />
+        <EnquiryForm productName={productData?.name || productName} />
       </div>
     </div>
 
@@ -1336,7 +1338,19 @@ const accordionItems = Astro.props.accordionItems || [
       const variantSelect = container.querySelector<HTMLSelectElement>('[data-option-variant]');
       const sizeSelect = container.querySelector<HTMLSelectElement>('[data-option-size]');
       const packingEl = container.querySelector<HTMLElement>('[data-option-packing]');
+      const baseProductName = container.dataset.baseProduct || '';
+      const productNameInput = document.getElementById('productName') as HTMLInputElement | null;
+      const selectedVariantInput = document.getElementById('selectedVariant') as HTMLInputElement | null;
+      const selectedSizeInput = document.getElementById('selectedSize') as HTMLInputElement | null;
+      const bulkOrderLink = document.querySelector<HTMLAnchorElement>('[data-bulk-order-link]');
       if (!variantSelect || !sizeSelect || !packingEl) return;
+
+      if (productNameInput && productNameInput.dataset.boundEdit !== 'true') {
+        productNameInput.dataset.boundEdit = 'true';
+        productNameInput.addEventListener('input', () => {
+          productNameInput.dataset.userEdited = 'true';
+        });
+      }
 
       const populate = (select: HTMLSelectElement, values: string[], preferredValue?: string) => {
         select.replaceChildren(...values.map((value) => new Option(value, value)));
@@ -1388,6 +1402,22 @@ const accordionItems = Astro.props.accordionItems || [
         }
         if (Object.keys(galleries).length > 0) {
           renderThumbnailStrip(nextGallery);
+        }
+
+        if (selected) {
+          if (selectedVariantInput) selectedVariantInput.value = selected.variant;
+          if (selectedSizeInput) selectedSizeInput.value = selected.size;
+          if (productNameInput && productNameInput.dataset.userEdited !== 'true') {
+            productNameInput.value = `${baseProductName} (${selected.variant} - ${selected.size})`;
+          }
+          if (bulkOrderLink) {
+            const params = new URLSearchParams({
+              product: baseProductName,
+              variant: selected.variant,
+              size: selected.size,
+            });
+            bulkOrderLink.href = `/contact-us/?${params.toString()}`;
+          }
         }
       };
 
