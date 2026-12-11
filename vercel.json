@@ -11,6 +11,11 @@
       ],
       "destination": "https://www.sakrt.in/:path*",
       "permanent": true
+    },
+    {
+      "source": "/compostable-products-manufacturer-in-mangaluru/?",
+      "destination": "https://www.sakrt.in/",
+      "permanent": true
     }
   ],
   "headers": [

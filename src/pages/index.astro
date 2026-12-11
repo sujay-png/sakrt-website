@@ -11,6 +11,7 @@ import Journal from '../components/Home/Journal.astro';
 import CallToAction from '../components/Home/CallToAction.astro';
 import ProductRange from '../components/Home/ProductRange.astro';
 import WhyChooseUs from '../components/Home/WhyChooseUs.astro';
+import SocialPresence from '../components/Home/SocialPresence.astro';
 
 const schema = {
   "@context": "https://schema.org",
@@ -80,10 +81,10 @@ Astro.response.headers.set('Cache-Control', 'public, s-maxage=300, stale-while-r
 ---
 
 <Layout 
-  title=" Mangalore compostable bags manufacturer | SAKRT"
-  description="CPCB-certified compostable products including carry bags, bio-films, and cutlery engineered from 100% eco-friendly, renewable materials ."
+  title="Biodegradable plastic bags manufacturer in Mangalore, India | SAKRT"
+  description="Order CPCB-certified biodegradable plastic bags, carry bags, bio-films & cutlery directly from SAKRT, Mangaluru. Factory-direct B2B bulk supply across India."
   schema={schema}
-  keyword="Mangalore compostable bags manufacturer and retailer"
+  keyword="Biodegradable plastic bags manufacturer, Biodegradable plastic bags wholesale supplier, compostable bags manufacturer, best carry bags biodegradable, ecofriendly bags biodegradable"
   preloadHero={true}
 >
 
@@ -95,6 +96,7 @@ Astro.response.headers.set('Cache-Control', 'public, s-maxage=300, stale-while-r
     <Ecosystem/>
     <WhereDoYouFit/>
     <Foundation/>
+    <SocialPresence/>
     <Journal/>
     <WhyChooseUs/>
     <CallToAction/>

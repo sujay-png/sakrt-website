@@ -18,5 +18,6 @@ export default defineConfig({
   }),
   redirects: {
     "/biodegradable-water-bottles-mangalore": "/",
+    "/compostable-products-manufacturer-in-mangaluru": "/",
   },
 });

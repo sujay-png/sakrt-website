@@ -1,0 +1,287 @@
+---
+// src/components/Home/SocialPresence.astro
+import { Image } from 'astro:assets';
+import { instagramFeeds, INSTAGRAM_PROFILE } from '../../data/instagramFeed';
+
+const feeds = instagramFeeds.slice(0, 5);
+const [featuredFeed, ...gridFeeds] = feeds;
+---
+
+<section class="social-presence-section" id="social-presence">
+  <div class="social-presence-container">
+    <div class="social-header-row">
+      <div class="social-header-copy">
+        <h2 class="social-heading">Social presence from sakrt</h2>
+        <p class="social-subline">Real moments. Real impact. Follow our journey.</p>
+      </div>
+
+      <a
+        href={INSTAGRAM_PROFILE.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="ig-handle-pill"
+        aria-label={`Follow ${INSTAGRAM_PROFILE.handle} on Instagram`}
+      >
+        <svg
+          class="ig-icon"
+          viewBox="0 0 24 24"
+          width="16"
+          height="16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span>{INSTAGRAM_PROFILE.handle}</span>
+      </a>
+    </div>
+
+    <div class="social-bento-grid">
+      {featuredFeed && (
+        <a
+          href={featuredFeed.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-card social-card--featured"
+          aria-label={featuredFeed.alt}
+        >
+          <Image
+            src={featuredFeed.image}
+            alt={featuredFeed.alt}
+            class="social-card-img"
+            loading="lazy"
+            decoding="async"
+          />
+          {featuredFeed.isReel && (
+            <span class="reel-badge" aria-label="Reel">
+              <svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true">
+                <polygon points="6,4 20,12 6,20"></polygon>
+              </svg>
+              <span>REEL</span>
+            </span>
+          )}
+          {featuredFeed.caption && (
+            <div class="social-card-overlay">
+              <p class="social-card-caption">{featuredFeed.caption}</p>
+            </div>
+          )}
+        </a>
+      )}
+
+      {gridFeeds.map((post) => (
+        <a
+          href={post.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-card"
+          aria-label={post.alt}
+        >
+          <Image
+            src={post.image}
+            alt={post.alt}
+            class="social-card-img"
+            loading="lazy"
+            decoding="async"
+          />
+          {post.isReel && (
+            <span class="reel-badge" aria-label="Reel">
+              <svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true">
+                <polygon points="6,4 20,12 6,20"></polygon>
+              </svg>
+              <span>REEL</span>
+            </span>
+          )}
+          {post.caption && (
+            <div class="social-card-overlay">
+              <p class="social-card-caption">{post.caption}</p>
+            </div>
+          )}
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .social-presence-section {
+    background-color: #ffffff;
+    padding: clamp(56px, 7vw, 88px) var(--gutter, 24px);
+    position: relative;
+    z-index: 10;
+  }
+
+  .social-presence-container {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .social-header-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+
+  .social-heading {
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: #0f4b1e;
+    margin: 0 0 10px 0;
+  }
+
+  .social-subline {
+    font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #57605a;
+    margin: 0;
+  }
+
+  .ig-handle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(13, 61, 38, 0.35);
+    color: #0d3d26;
+    font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    background-color: #ffffff;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .ig-handle-pill:hover {
+    background-color: #0d3d26;
+    border-color: #0d3d26;
+    color: #ffffff;
+  }
+
+  .social-bento-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 16px;
+  }
+
+  .social-card {
+    position: relative;
+    display: block;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: #f3f4ef;
+    text-decoration: none;
+    box-shadow: 0 4px 18px rgba(16, 40, 28, 0.06);
+  }
+
+  .social-card:not(.social-card--featured) {
+    aspect-ratio: 1 / 1;
+  }
+
+  .social-card--featured {
+    grid-row: 1 / span 2;
+    height: 100%;
+  }
+
+  .social-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .social-card:hover .social-card-img {
+    transform: scale(1.04);
+  }
+
+  .reel-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background-color: rgba(16, 24, 20, 0.65);
+    backdrop-filter: blur(6px);
+    color: #ffffff;
+    font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    z-index: 2;
+  }
+
+  .social-card-overlay {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 32px 16px 14px;
+    background: linear-gradient(to top, rgba(13, 28, 20, 0.78) 0%, rgba(13, 28, 20, 0) 100%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    z-index: 2;
+  }
+
+  .social-card:hover .social-card-overlay,
+  .social-card:focus-visible .social-card-overlay {
+    opacity: 1;
+  }
+
+  .social-card-caption {
+    margin: 0;
+    color: #ffffff;
+    font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  @media (max-width: 900px) {
+    .social-bento-grid {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: auto;
+    }
+
+    .social-card--featured {
+      grid-row: auto;
+      grid-column: 1 / span 2;
+      aspect-ratio: 4 / 3;
+    }
+
+    .social-card:not(.social-card--featured) {
+      aspect-ratio: 1 / 1;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .social-header-row {
+      align-items: flex-start;
+    }
+
+    .social-bento-grid {
+      gap: 12px;
+    }
+
+    .social-card--featured {
+      aspect-ratio: 4 / 4.5;
+    }
+  }
+</style>

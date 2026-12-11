@@ -5,10 +5,12 @@ import { getAllLocations } from '../data/sitemapData';
 
 export const prerender = true;
 export async function getStaticPaths() {
-  return getAllLocations().map(loc => ({
-    params: { location: loc.slug },
-    props: { locationName: loc.name }
-  }));
+  return getAllLocations()
+    .filter(loc => loc.slug !== "mangaluru")
+    .map(loc => ({
+      params: { location: loc.slug },
+      props: { locationName: loc.name }
+    }));
 }
 
 interface LocationMetaData {
@@ -180,15 +182,7 @@ const locationMetaMap: Record<string, LocationMetaData> = {
     description: "Compostable products Bihar | Sakrt is the leading manufacturer and distributor of compostable products and tableware | shop now",
     h1: "Biodegradable Bags & Compostable Plastic Manufacturer In Bihar"
   },
-  // 23. Mangalore / Mangaluru
-
-  "mangaluru": {
-    title: "Biodegrdable products Mangaluru| compostable material",
-    description: "Biodegradable products in Mangaluru | Sakrt is the leading manufacturer and distributor in Mangaluru, Karnataka, India",
-    h1: "Compostable Products Suppliers In Mangaluru"
-  },
   // 24. Bangalore / Bengaluru
-
   "bengaluru": {
     title: "Compostable products Bengaluru | biodegradable product",
     description: "Compostable products Bengaluru, Karnataka, India | Sakrt is the leading manufacturer and distributor | shop Now",
