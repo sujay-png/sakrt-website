@@ -20,6 +20,7 @@ export interface ProductData {
   usageApplicationsTitle?: string;
   usageApplications?: string[];
   badges?: { id?: string; title: string; subtitle: string; svg: string }[];
+  faqTitle?: string;
   faqs?: { question: string; answer: string }[];
   hideCpcbBadge?: boolean;
   configurationOptions?: {
@@ -41,6 +42,7 @@ export interface Props {
   accordionPlacement?: 'right' | 'bottom';
   accordionItems?: any[];
   faqs?: { question: string; answer: string }[];
+  titleAs?: 'h1' | 'h2';
 }
 
 const { 
@@ -50,7 +52,8 @@ const {
   relatedProducts = [],
   productData = {},
   accordionPlacement = "right",
-  faqs = productData?.faqs || []
+  faqs = productData?.faqs || [],
+  titleAs = "h1"
 } = Astro.props;
 
 const galleryImages = subImages.length > 0
@@ -160,7 +163,11 @@ const accordionItems = Astro.props.accordionItems || [
       </div>
       
       <div class="info-column">
-        <h1 class="product-title">{longTitle}</h1>
+        {titleAs === "h2" ? (
+          <h2 class="product-title">{longTitle}</h2>
+        ) : (
+          <h1 class="product-title">{longTitle}</h1>
+        )}
         
         <div class="badges-row">
           {featureBadges.map((badge: any) => (
@@ -312,7 +319,7 @@ const accordionItems = Astro.props.accordionItems || [
 
     {faqs && faqs.length > 0 && (
       <div class="faqs-wrapper" style="margin-top: 3.5rem;">
-        <ModernFAQ title="Frequently Asked Questions" faqs={faqs} />
+        <ModernFAQ title={productData?.faqTitle || "Frequently Asked Questions"} faqs={faqs} />
       </div>
     )}
     

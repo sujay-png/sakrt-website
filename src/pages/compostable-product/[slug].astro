@@ -109,8 +109,8 @@ const productSchema = seoData?.schema || {
       <div class="header-container">
         <h1 class="main-title">{pageH1}</h1>
         <p class="subtitle">
-          SAKRT is one of India, Bangalore's fastest-growing Supplier in
-          Products Compostable in Nature and Premium quality distribution.
+          SAKRT manufactures 100% plant-based compostable carry bags from cornstarch, PLA (polylactic acid), 
+          and PBAT biopolymers at its facility in Padmanoor, Kinnigoli, Mangaluru, Karnataka.
         </p>
       </div>
     </section>
@@ -120,6 +120,7 @@ const productSchema = seoData?.schema || {
       productImage={product.image}
       relatedProducts={relatedProducts}
       productData={{ ...product, longTitle: pageH1 }}
+      titleAs="h2"
     />
   </main>
 </Layout>

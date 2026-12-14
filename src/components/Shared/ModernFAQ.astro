@@ -30,7 +30,7 @@ const { title, faqs } = Astro.props;
         </summary>
         <div class="faq-answer">
           <div class="faq-answer-inner">
-            <p>{faq.answer}</p>
+            <p set:html={faq.answer}></p>
           </div>
         </div>
       </details>

@@ -676,20 +676,24 @@ export const bagProducts = [
     aboutBullets: [],
     specifications: [
       {
-        label: "Material Composition",
-        value: "100% Plant-Based Cornstarch, PLA (Polylactic Acid), and PBAT Blend (Zero Conventional Plastic)"
+        label: "Product Category",
+        value: "100% Compostable Retail & Shopping Carry Bags"
+      },
+     {
+        label: "Raw Material",
+        value: "Plant-based cornstarch, PLA, and PBAT biopolymer blend (zero polyethylene, BPA, or petro-plastics)"
       },
       {
         label: "Handle Styles",
-        value: "D-Cut, W-Cut (Vest/T-Shirt), U-Cut, and Loop Handle"
+        value: "W-Cut (Vest / T-Shirt)and Loop Handles"
       },
       {
         label: "Thickness & Load Capacity",
-        value: "Customizable micron thickness (e.g., 20–60+ microns) engineered for high tear and load-bearing strength"
+        value: "Customizable 20–60+ microns; engineered for 1–3 kg (D-cut) and 3–10+ kg (W-cut) retail loads"
       },
       {
         label: "Standard & Custom Sizes",
-        value: "Multiple retail sizes (Small, Medium, Large, XL) plus custom dimensions on bulk order"
+        value: "Small, Medium, Large, and XL retail capacities; bespoke dimensions and side gussets on bulk orders"
       },
       {
         label: "Certifications & Compliance",
@@ -697,7 +701,7 @@ export const bagProducts = [
       },
       {
         label: "Composting Timeline",
-        value: "60 to 180 days under industrial or home composting conditions (leaves zero toxic microplastics)"
+        value: "60 to 180 days under industrial composting conditions (no toxic or microplastic residue)"
       },
       {
         label: "Printing & Branding",
@@ -709,7 +713,7 @@ export const bagProducts = [
       },
       {
         label: "Supply & MOQ",
-        value: "Factory-direct wholesale supply from Kinnigoli, Mangaluru; flexible MOQs for B2B buyers"
+        value: "Factory-direct wholesale pricing based on size, micron gauge, print colors, and volume (request sample & quote)"
       }
     ],
     ratingText: "BPA-free and non-toxic, safe for daily use.",
@@ -718,19 +722,49 @@ export const bagProducts = [
       "Compostable products are a great eco-friendly option instead of plastic. They help cut down on pollution, help the environment in a sustainable way, and turn into harmless organic material on their own. Using compostable bags means businesses and people are helping to make the planet cleaner, while also getting strong, good-looking, and safe packaging options.",
       "Compostable products help the environment by using materials made from plants, like cornstarch, which break down completely into nutrients, water, and carbon dioxide without leaving harmful microplastics. These products cut down on carbon emissions, lessen the need for fossil fuels, improve soil health, and provide a strong, eco-friendly alternative to plastic. They make waste management easier and help support efforts to create a circular economy.",
     ],
-    additionalDetailsTitle: "Additional Product Details",
+    additionalDetailsTitle: "D-Cut vs. W-Cut Compostable Carry Bags - Which Style Fits Your Store?",
     additionalDetails: [
-      "<strong>Material:</strong> Made from 100% plant-based, biodegradable materials.",
-      "<strong>Sizes & Shapes:</strong> Available in multiple sizes to suit groceries, retail items, and takeaway food.",
-      "<strong>Durability:</strong> Strong and tear-resistant for everyday use.",
-      "<strong>Design Options:</strong> Can be custom printed with logos or vibrant images for branding purposes.",
-      "<strong>Safety:</strong> Non-toxic, food-safe, and environmentally friendly.",
+      "W-Cut (Vest / T-Shirt) Carry Bags: Built with expandable side gussets and two extended loop handles to distribute heavy weights evenly (3–10+ kg), preventing handle snapping and eliminating double-bagging for supermarkets, kirana stores, fruit/vegetable vendors, and takeaway restaurants.",
+      "D-Cut Carry Bags: Built with a flat, structured silhouette and a die-cut oval handle for light-to-medium flat loads (1–3 kg), offering a smooth, unwrinkled print area for apparel boutiques, pharmacies, bakeries, and gift stores."
     ],
     usageApplications: [
       "Perfect for groceries, boutiques, and eco-conscious stores.",
       "Ideal for takeaway, catering, or bakery items.",
       "Great for giveaways, exhibitions, and eco-friendly campaigns.",
       "Convenient for carrying personal items, books, or small household goods.",
+    ],
+    faqTitle: "Frequently Asked Questions About Compostable Carry Bags",
+    faqs: [
+      {
+        question: "Are SAKRT compostable carry bags legal under India's single-use plastic ban?",
+        answer:
+          "Yes. SAKRT compostable carry bags are CPCB-certified under Category IV of India's Plastic Waste Management Rules and tested to IS/ISO 17088 standards, making them fully legal for commercial retail use across India and exempt from the 120-micron minimum thickness rule applied to conventional plastic bags.",
+      },
+      {
+        question: "What mandatory markings appear on SAKRT compostable bags for CPCB audits?",
+        answer:
+          "In compliance with the 2025–2026 PWM Rules (Rule 11A), every compliant SAKRT compostable carry bag includes the CPCB certificate number, producer details, composting disposal instructions, and a scannable QR code or barcode linking to verifiable registration records.",
+      },
+      {
+        question: "How strong are compostable carry bags compared to regular LDPE plastic bags?",
+        answer:
+          "When manufactured at the appropriate micron gauge (20–60+ microns), PLA/PBAT cornstarch carry bags deliver tear resistance, moisture resistance, and tensile strength comparable to conventional LDPE bags—handling damp produce, chilled dairy packets, and stacked takeaway boxes without turning soggy like paper bags.",
+      },
+      {
+        question: "Are compostable carry bags water-resistant?",
+        answer:
+          "Yes. Unlike kraft paper bags that weaken on contact with rain or condensation, SAKRT plant-based biopolymer carry bags resist moisture and light spills during transit while remaining fully compostable after disposal.",
+      },
+      {
+        question: "What is the shelf life of compostable carry bags in storage?",
+        answer:
+          "SAKRT compostable carry bags maintain full load strength and print clarity for 9 to 12 months when stored in a cool, dry area away from direct sunlight, high humidity, and temperatures above 35°C.",
+      },
+      {
+        question: "How do businesses order custom-printed wholesale carry bags from SAKRT?",
+        answer:
+          'Buyers select their preferred bag style (D-cut, W-cut, or loop handle), size, micron thickness, and quantity via <a href="/contact-us/" style="color:#0d3d26;text-decoration:underline;">https://www.sakrt.in/contact-us/</a>, review physical samples and CPCB documentation, and receive factory-direct bulk dispatch from Kinnigoli, Mangaluru across Karnataka and India.',
+      },
     ],
   },
   {
@@ -2056,6 +2090,22 @@ const carryBagSchema = {
       "name": "SAKRT",
       "publisher": {
         "@id": "https://www.sakrt.in/#organization"
+      },
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.sakrt.in/compostable-product/carry-bag/#webpage",
+      "url": "https://www.sakrt.in/compostable-product/carry-bag/",
+      "name": "Compostable Carry Bags Wholesale Manufacturer | CPCB-Certified | SAKRT",
+      "description": "Source CPCB-certified, CIPET-tested compostable carry bags in bulk from SAKRT, Mangaluru. D-cut, W-cut & loop handles with custom flexo printing and QR compliance.",
+      "dateModified": "2026-12-14",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@id": "https://www.sakrt.in/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://www.sakrt.in/compostable-product/carry-bag/#breadcrumb"
       }
     },
     {
@@ -2083,40 +2133,12 @@ const carryBagSchema = {
       ]
     },
     {
-      "@type": "WebPage",
-      "@id": "https://www.sakrt.in/compostable-product/carry-bag/#webpage",
-      "url": "https://www.sakrt.in/compostable-product/carry-bag/",
-      "name": "Compostable Carry Bags Wholesale Manufacturer | Ask for Samples",
-      "description": "Buy CPCB-approved compostable carry bags in bulk directly from manufacturer. Ideal for retail, grocery, & e-commerce businesses. Request a free sample now!",
-      "keywords": "Wholesale carry bags mangalore, Biodegradable carry bags, bioplastic bags",
-      "isPartOf": {
-        "@id": "https://www.sakrt.in/#website"
-      },
-      "primaryImageOfPage": {
-        "@type": "ImageObject",
-        "url": "https://www.sakrt.in/compostable-bags/carry-bag-sub1.webp"
-      },
-      "breadcrumb": {
-        "@id": "https://www.sakrt.in/compostable-product/carry-bag/#breadcrumb"
-      },
-      "mainEntity": {
-        "@id": "https://www.sakrt.in/compostable-product/carry-bag/#service"
-      }
-    },
-    {
       "@type": "Service",
       "@id": "https://www.sakrt.in/compostable-product/carry-bag/#service",
-      "name": "CPCB-Approved Compostable Carry Bags Wholesale Supply",
-      "alternateName": "Biodegradable Carry Bags & Bioplastic Shopping Bags",
-      "serviceType": "Compostable Carry Bags Manufacturing & Bulk Supply",
-      "category": "Compostable Carry Bags & Bioplastic Packaging",
-      "description": "Buy CPCB-approved compostable carry bags in bulk directly from manufacturer. Ideal for retail, grocery, & e-commerce businesses. Request a free sample now!",
-      "url": "https://www.sakrt.in/compostable-product/carry-bag/",
+      "name": "Wholesale CPCB-Certified Compostable Carry Bag Manufacturing",
+      "serviceType": "B2B Compostable Packaging Manufacturing",
+      "description": "Factory-direct wholesale supply of CPCB-certified, IS/ISO 17088 compliant plant-based D-cut, W-cut, U-cut, and loop-handle compostable carry bags with custom flexo printing and QR traceability.",
       "image": "https://www.sakrt.in/compostable-bags/carry-bag-sub1.webp",
-      "brand": {
-        "@type": "Brand",
-        "name": "SAKRT"
-      },
       "provider": {
         "@id": "https://www.sakrt.in/#organization"
       },
@@ -2134,10 +2156,39 @@ const carryBagSchema = {
           "name": "India"
         }
       ],
-      "audience": {
-        "@type": "BusinessAudience",
-        "audienceType": "Retail Stores, Supermarkets, Grocery Stores, E-Commerce Brands, and Wholesale Buyers"
+      "mainEntityOfPage": {
+        "@id": "https://www.sakrt.in/compostable-product/carry-bag/#webpage"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.sakrt.in/compostable-product/carry-bag/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are SAKRT compostable carry bags legal under India's single-use plastic ban?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. SAKRT compostable carry bags are CPCB-certified under Category IV of India's Plastic Waste Management Rules and tested to IS/ISO 17088 standards, making them fully legal for commercial retail use across India."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What mandatory markings appear on SAKRT compostable bags for CPCB audits?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under India's 2025-2026 PWM Rules (Rule 11A), compliant SAKRT compostable carry bags display the CPCB certificate number, producer identity, disposal instructions, and a scannable QR code or barcode."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the shelf life of compostable carry bags in storage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SAKRT compostable carry bags retain full strength for 9 to 12 months when stored in a cool, dry place below 35 degrees Celsius away from direct sunlight and moisture."
+          }
+        }
+      ]
     }
   ]
 };
@@ -2502,8 +2553,8 @@ export const productSEOMap: Record<string, { title: string; desc: string; h1: st
     schema: preformForWaterBottlesSchema,
   },
   "carry-bag": {
-    title: "Compostable Carry Bags Wholesale Manufacturer | Ask for Samples",
-    desc: "Buy CPCB-approved compostable carry bags in bulk directly from manufacturer. Ideal for retail, grocery, & e-commerce businesses. Request a free sample now!",
+    title: "Compostable Carry Bags Wholesale Manufacturer | CPCB-Certified | SAKRT",
+    desc: "Source CPCB-certified, CIPET-tested compostable carry bags in bulk from SAKRT, Mangaluru. D-cut, W-cut & loop handles with custom flexo printing and QR compliance",
     h1: "Eco-Friendly carry bag for Shopping, Food, and Everyday Use",
     keywords: "Wholesale carry bags mangalore, Biodegradable carry bags, bioplastic bags",
     schema: carryBagSchema,
