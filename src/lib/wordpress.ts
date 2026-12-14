@@ -9,7 +9,7 @@ interface WPGraphQLParams {
 
 const wpCache = new Map<string, { data: any; expiresAt: number }>();
 const inFlightRequests = new Map<string, Promise<any>>();
-const WP_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
+const WP_CACHE_TTL_MS = 60 * 1000; // 1 minute
 
 // 1. THE CORE FETCHER
 export async function wpquery({ query, variables = {} }: WPGraphQLParams) {
