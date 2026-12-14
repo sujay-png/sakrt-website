@@ -13,7 +13,12 @@
       "permanent": true
     },
     {
-      "source": "/compostable-products-manufacturer-in-mangaluru/?",
+      "source": "/compostable-products-manufacturer-in-mangaluru",
+      "destination": "https://www.sakrt.in/",
+      "permanent": true
+    },
+    {
+      "source": "/compostable-products-manufacturer-in-mangaluru/",
       "destination": "https://www.sakrt.in/",
       "permanent": true
     }
