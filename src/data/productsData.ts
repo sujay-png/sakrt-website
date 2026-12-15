@@ -1843,17 +1843,19 @@ const preformForWaterBottlesSchema = {
       "@type": "LocalBusiness",
       "@id": "https://www.sakrt.in/#organization",
       "name": "SAKRT",
+      "alternateName": "SAKRT Compostable Packaging",
       "url": "https://www.sakrt.in/",
       "logo": {
         "@type": "ImageObject",
+        "@id": "https://www.sakrt.in/#logo",
         "url": "https://www.sakrt.in/logo/footer-logo.webp"
       },
       "image": "https://www.sakrt.in/logo/footer-logo.webp",
-      "description": "CPCB-certified manufacturer and wholesale supplier of 100% plant-based compostable packaging and bioplastic bottle preforms in India.",
+      "description": "CPCB-certified manufacturer and wholesale supplier of 100% plant-based compostable water bottle preforms, biodegradable bottles, and eco-friendly packaging solutions in Mangaluru, Karnataka.",
       "telephone": "+91-7975310662",
       "email": "hello@sakrt.in",
-      "hasMap": "https://share.google/RsRnI7qwqeBXrtp6z",
       "priceRange": "₹₹",
+      "hasMap": "https://share.google/RsRnI7qwqeBXrtp6z",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "2-43(1), Kripam, Padmanoor, Kinnigoli",
@@ -1867,13 +1869,6 @@ const preformForWaterBottlesSchema = {
         "latitude": 13.0645,
         "longitude": 74.8465
       },
-      "areaServed": [
-        { "@type": "City", "name": "Mangaluru" },
-        { "@type": "AdministrativeArea", "name": "Dakshina Kannada" },
-        { "@type": "AdministrativeArea", "name": "Udupi" },
-        { "@type": "State", "name": "Karnataka" },
-        { "@type": "Country", "name": "India" }
-      ],
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
@@ -1889,6 +1884,28 @@ const preformForWaterBottlesSchema = {
           "closes": "18:00"
         }
       ],
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Mangaluru"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Dakshina Kannada"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Udupi"
+        },
+        {
+          "@type": "State",
+          "name": "Karnataka"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ],
       "sameAs": [
         "https://www.instagram.com/sakrt.in/",
         "https://in.linkedin.com/company/sakrt",
@@ -1896,31 +1913,14 @@ const preformForWaterBottlesSchema = {
       ]
     },
     {
-      "@type": "WebPage",
-      "@id": "https://www.sakrt.in/compostable-product/preform-for-water-bottles/#webpage",
-      "url": "https://www.sakrt.in/compostable-product/preform-for-water-bottles/",
-      "name": "Compostable Preforms for Water Bottles in India | SAKRT",
-      "description": "Source CPCB-certified, plant-based water bottle preforms in India from SAKRT. Durable, BPA-free PLA preforms for eco-friendly bottle manufacturing.",
-      "inLanguage": "en-IN",
-      "isPartOf": {
-        "@type": "WebSite",
-        "@id": "https://www.sakrt.in/#website",
-        "url": "https://www.sakrt.in/",
-        "name": "SAKRT",
-        "publisher": {
-          "@id": "https://www.sakrt.in/#organization"
-        }
+      "@type": "WebSite",
+      "@id": "https://www.sakrt.in/#website",
+      "url": "https://www.sakrt.in/",
+      "name": "SAKRT",
+      "publisher": {
+        "@id": "https://www.sakrt.in/#organization"
       },
-      "primaryImageOfPage": {
-        "@type": "ImageObject",
-        "url": "https://www.sakrt.in/images/preform-for-water-bottles-sub2.webp"
-      },
-      "breadcrumb": {
-        "@id": "https://www.sakrt.in/compostable-product/preform-for-water-bottles/#breadcrumb"
-      },
-      "mainEntity": {
-        "@id": "https://www.sakrt.in/compostable-product/preform-for-water-bottles/#product"
-      }
+      "inLanguage": "en-IN"
     },
     {
       "@type": "BreadcrumbList",
@@ -1941,67 +1941,70 @@ const preformForWaterBottlesSchema = {
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Compostable Preform for Water Bottles",
+          "name": "Preform for Water Bottles",
           "item": "https://www.sakrt.in/compostable-product/preform-for-water-bottles/"
         }
       ]
     },
     {
-      "@type": "Product",
-      "@id": "https://www.sakrt.in/compostable-product/preform-for-water-bottles/#product",
-      "name": "Compostable Preform for Water Bottles",
-      "alternateName": "Bio Compostable PLA Water Bottle Preforms",
+      "@type": "WebPage",
+      "@id": "https://www.sakrt.in/compostable-product/preform-for-water-bottles/#webpage",
+      "url": "https://www.sakrt.in/compostable-product/preform-for-water-bottles/",
+      "name": "Compostable Preforms for Water Bottles in India | SAKRT",
+      "description": "Source CPCB-certified, plant-based water bottle preforms in India from SAKRT. Durable, BPA-free PLA preforms for eco-friendly bottle manufacturing.",
+      "keywords": "Preform for water bottle, compostable Preform for water bottle, bio-compostable bottle preforms manufacturers",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@id": "https://www.sakrt.in/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://www.sakrt.in/images/preform-for-water-bottles.webp"
+      },
+      "breadcrumb": {
+        "@id": "https://www.sakrt.in/compostable-product/preform-for-water-bottles/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.sakrt.in/compostable-product/preform-for-water-bottles/#service"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.sakrt.in/compostable-product/preform-for-water-bottles/#service",
+      "name": "Compostable Preforms for Water Bottles — Wholesale Manufacturing",
+      "alternateName": "Bio-Compostable PLA Water Bottle Preforms",
+      "serviceType": "Compostable Water Bottle Preform Manufacturing & Bulk Supply",
+      "category": "Compostable Bottle Preforms & Bioplastic Packaging",
       "description": "Source CPCB-certified, plant-based water bottle preforms in India from SAKRT. Durable, BPA-free PLA preforms for eco-friendly bottle manufacturing.",
       "url": "https://www.sakrt.in/compostable-product/preform-for-water-bottles/",
-      "image": [
-        "https://www.sakrt.in/images/preform-for-water-bottles-sub2.webp"
-      ],
-      "category": "Bio Compostable Bottle Preforms",
-      "material": "100% Plant-Based Food-Grade PLA (Polylactic Acid)",
-      "keywords": "Preform for water bottle, compostable Preform for water bottle, Bio Compostable Bottle Preforms Manufacturers",
+      "image": "https://www.sakrt.in/images/preform-for-water-bottles.webp",
       "brand": {
         "@type": "Brand",
         "name": "SAKRT"
       },
-      "manufacturer": {
+      "provider": {
         "@id": "https://www.sakrt.in/#organization"
       },
-      "audience": {
-        "@type": "BusinessAudience",
-        "audienceType": "Water Bottling Plants, Beverage Manufacturers, Hospitality Suppliers, and Wholesale Packaging Buyers in India"
-      },
-      "additionalProperty": [
+      "areaServed": [
         {
-          "@type": "PropertyValue",
-          "name": "Certification",
-          "value": "CPCB Certified, IS/ISO 17088 Compliant"
+          "@type": "City",
+          "name": "Mangaluru"
         },
         {
-          "@type": "PropertyValue",
-          "name": "Safety",
-          "value": "100% BPA-Free, Food-Grade, Non-Toxic"
+          "@type": "State",
+          "name": "Karnataka"
         },
         {
-          "@type": "PropertyValue",
-          "name": "Application",
-          "value": "Eco-Friendly Water Bottle Blow-Moulding Manufacturing"
-        }
-      ],
-      "offers": {
-        "@type": "Offer",
-        "url": "https://www.sakrt.in/compostable-product/preform-for-water-bottles/",
-        "priceCurrency": "INR",
-        "price": "2.50",
-        "priceValidUntil": "2027-12-31",
-        "availability": "https://schema.org/InStock",
-        "itemCondition": "https://schema.org/NewCondition",
-        "seller": {
-          "@id": "https://www.sakrt.in/#organization"
-        },
-        "areaServed": {
           "@type": "Country",
           "name": "India"
         }
+      ],
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Bottled Water Manufacturers, Beverage Brands, Blow-Molding Units, and Wholesale Packaging Buyers"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.sakrt.in/compostable-product/preform-for-water-bottles/#webpage"
       }
     }
   ]
