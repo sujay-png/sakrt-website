@@ -136,7 +136,7 @@ const accordionItems = Astro.props.accordionItems || [
     <div class={`top-section ${accordionOnRight ? 'accordion-on-right' : ''}`}>
       <div class="image-column">
         <div class="image-wrapper">
-          <img src={productImage} alt={productName} class="main-image" id="productMainImage" />
+          <img src={productImage} alt={productName} class="main-image" id="productMainImage" width="600" height="600" />
         </div>
         {galleryImages.length > 1 && (
           <div
@@ -155,7 +155,7 @@ const accordionItems = Astro.props.accordionItems || [
                 aria-label={`View ${productName} image ${idx + 1}`}
                 aria-pressed={idx === 0 ? 'true' : 'false'}
               >
-                <img src={imgSrc} alt={`${productName} view ${idx + 1}`} loading="lazy" />
+                <img src={imgSrc} alt={`${productName} view ${idx + 1}`} width="96" height="96" loading="lazy" />
               </button>
             ))}
           </div>

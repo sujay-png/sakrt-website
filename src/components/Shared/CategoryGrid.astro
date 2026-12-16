@@ -22,7 +22,7 @@ const { products } = Astro.props;
       return (
         <div class="product-card">
           <a href={productUrl} class="image-wrapper" style="display: block;">
-            <img src={product.image} alt={product.name} loading="lazy" />
+            <img src={product.image} alt={product.name} width="360" height="360" loading="lazy" />
           </a>
           <div class="product-info">
             <h3 class="product-name">{product.name}</h3>
