@@ -7,21 +7,26 @@ export interface FAQItem {
 interface Props {
   title: string;
   faqs: FAQItem[];
+  titleAs?: 'h2' | 'h3';
 }
 
-const { title, faqs } = Astro.props;
+const { title, faqs, titleAs = 'h2' } = Astro.props;
 ---
 
 <div class="faq-container">
-  <h2 class="faq-title">{title}</h2>
+  {titleAs === 'h3' ? (
+    <h3 class="faq-title">{title}</h3>
+  ) : (
+    <h2 class="faq-title">{title}</h2>
+  )}
   
   <div class="faq-list">
     {faqs.map((faq, index) => (
       <details class="faq-item" name="faq-accordion">
         <summary class="faq-question">
-          <h2 class="question-text">
+          <h3 class="question-text">
             <strong>{index + 1}.</strong> {faq.question}
-          </h2>
+          </h3>
           <span class="faq-icon">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chevron">
               <polyline points="6 9 12 15 18 9"></polyline>

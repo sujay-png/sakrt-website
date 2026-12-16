@@ -1,13 +1,23 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
+
+interface Props {
+  titleAs?: 'h2' | 'h3';
+}
+
+const { titleAs = 'h2' } = Astro.props;
 ---
 
 <section class="cta-section">
   <div class="cta-container">
     <div class="cta-card">
       <span class="cta-subtitle">ALL YOU NEED TO KNOW</span>
-      <h2 class="cta-title">Ready to Go Green?</h2>
+      {titleAs === 'h3' ? (
+        <h3 class="cta-title">Ready to Go Green?</h3>
+      ) : (
+        <h2 class="cta-title">Ready to Go Green?</h2>
+      )}
       <p class="cta-description">
         Join hundreds of businesses making the switch to eco-friendly packaging solutions.
       </p>

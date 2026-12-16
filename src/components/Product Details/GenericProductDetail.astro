@@ -190,7 +190,7 @@ const accordionItems = Astro.props.accordionItems || [
             data-default-image={productImage}
             data-base-product={productData?.name || productName}
           >
-            <h2 id="product-options-title">Available variants and sizes</h2>
+            <h3 id="product-options-title">Available variants and sizes</h3>
             <div class="product-option-fields">
               <label>
                 <span>Variant</span>
@@ -319,13 +319,13 @@ const accordionItems = Astro.props.accordionItems || [
 
     {faqs && faqs.length > 0 && (
       <div class="faqs-wrapper" style="margin-top: 3.5rem;">
-        <ModernFAQ title={productData?.faqTitle || "Frequently Asked Questions"} faqs={faqs} />
+        <ModernFAQ title={productData?.faqTitle || "Frequently Asked Questions"} faqs={faqs} titleAs="h3" />
       </div>
     )}
     
     <!-- Enquiry Form Section -->
     <div class="enquiry-section" id="bulk-order-form">
-      <h2 class="section-title text-center">Ready to Go Green?</h2>
+      <h3 class="section-title text-center">Ready to Go Green?</h3>
       <p class="section-subtitle text-center">Reach out for bulk orders, custom branding, or distribution partnerships.</p>
       
       <div class="form-wrapper">
@@ -407,7 +407,8 @@ const accordionItems = Astro.props.accordionItems || [
     background: #f8fbf8;
   }
 
-  .product-options h2 {
+  .product-options h2,
+  .product-options h3 {
     margin: 0 0 1rem;
     color: #0d3d26;
     font-size: 1.1rem;

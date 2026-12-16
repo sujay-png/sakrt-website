@@ -106,6 +106,13 @@ while ((match = scriptRegex.exec(post.content || '')) !== null) {
 // Strip embedded <script type="application/ld+json"> tags from post body so they don't produce invalid or duplicate JSON in page body
 processedContent = processedContent.replace(/<script\s+type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, '');
 
+// Keep strictly one <h2> in blog post content (demote 2nd+ <h2> to <h3>)
+let h2Count = 0;
+processedContent = processedContent.replace(/<h2(\b[^>]*)>([\s\S]*?)<\/h2>/gi, (_full: string, attrs: string, inner: string) => {
+  h2Count += 1;
+  return h2Count === 1 ? `<h2${attrs}>${inner}</h2>` : `<h3${attrs}>${inner}</h3>`;
+});
+
 const schemaGraph: any[] = [
   {
     "@type": "BlogPosting",
