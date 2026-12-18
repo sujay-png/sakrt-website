@@ -17,63 +17,332 @@ const schema = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["LocalBusiness", "Manufacturer"],
+      "@type": ["Organization", "LocalBusiness"],
       "@id": "https://www.sakrt.in/#organization",
       "name": "SAKRT",
+      "alternateName": "SAKRT Compostable Packaging",
+      "slogan": "Made from Nature. Returned Back To Nature.",
       "url": "https://www.sakrt.in/",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Envirly Innovations Pvt Ltd"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://www.sakrt.in/#webpage"
+      },
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.sakrt.in/logo/footer-logo.webp"
+        "@id": "https://www.sakrt.in/#logo",
+        "url": "https://www.sakrt.in/logo/footer-logo.webp",
+        "contentUrl": "https://www.sakrt.in/logo/footer-logo.webp",
+        "caption": "SAKRT Logo"
       },
-      "image": "https://www.sakrt.in/logo/footer-logo.webp",
-      "description": "CPCB-certified compostable products including carry bags, bio-films, and cutlery engineered from 100% eco-friendly, renewable materials.",
-      "email": "contact@sakrt.in",
+      "image": {
+        "@id": "https://www.sakrt.in/#logo"
+      },
+      "brand": {
+        "@type": "Brand",
+        "@id": "https://www.sakrt.in/#brand",
+        "name": "SAKRT",
+        "logo": {
+          "@id": "https://www.sakrt.in/#logo"
+        }
+      },
+      "description": "CPCB-certified, CIPET-tested B2B manufacturer and wholesale supplier of plant-based compostable and biodegradable packaging—including carry bags, courier mailers, garment bags, garbage liners, food-contact pouches, bagasse and PLA tableware, and PLA water bottles—operating from Kinnigoli, Mangaluru, Karnataka, India.",
+      "telephone": "+91-7975310662",
+      "email": "hello@sakrt.in",
+      "priceRange": "₹₹",
       "hasMap": "https://share.google/RsRnI7qwqeBXrtp6z",
+      "sameAs": [
+        "https://www.instagram.com/sakrt.in/",
+        "https://in.linkedin.com/company/sakrt",
+        "https://www.facebook.com/profile.php?id=61577490891210"
+      ],
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Padmanoor, Kinnigoli",
+        "streetAddress": "2-43(1), Kripam, Padmanoor, Kinnigoli",
         "addressLocality": "Mangaluru",
         "addressRegion": "Karnataka",
         "postalCode": "574150",
         "addressCountry": "IN"
+      },
+      "foundingLocation": {
+        "@type": "Place",
+        "name": "Kinnigoli, Mangaluru, Karnataka, India",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Mangaluru",
+          "addressRegion": "Karnataka",
+          "postalCode": "574150",
+          "addressCountry": "IN"
+        }
       },
       "geo": {
         "@type": "GeoCoordinates",
         "latitude": 13.0645,
         "longitude": 74.8465
       },
-      "areaServed": [
+      "openingHoursSpecification": [
         {
-          "@type": "City",
-          "name": "Mangaluru"
-        },
-        {
-          "@type": "AdministrativeArea",
-          "name": "Dakshina Kannada"
-        },
-        {
-          "@type": "AdministrativeArea",
-          "name": "Udupi"
-        },
-        {
-          "@type": "State",
-          "name": "Karnataka"
-        },
-        {
-          "@type": "Country",
-          "name": "India"
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "opens": "09:00",
+          "closes": "18:00"
         }
-      ]
+      ],
+      "areaServed": [
+        { "@type": "City", "name": "Mangaluru" },
+        { "@type": "AdministrativeArea", "name": "Dakshina Kannada" },
+        { "@type": "AdministrativeArea", "name": "Udupi" },
+        { "@type": "City", "name": "Bengaluru" },
+        { "@type": "State", "name": "Karnataka" },
+        { "@type": "Country", "name": "India" }
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+91-7975310662",
+          "email": "hello@sakrt.in",
+          "url": "https://www.sakrt.in/contact-us/",
+          "areaServed": "IN",
+          "availableLanguage": ["en"]
+        }
+      ],
+      "subjectOf": [
+        {
+          "@type": "WebPage",
+          "name": "ICAR-CPCRI News Coverage: SAKRT, Envirly Innovations, Mangaluru",
+          "url": "https://cpcri.gov.in/page/news_item/1565"
+        }
+      ],
+      "hasCertification": [
+        {
+          "@type": "Certification",
+          "name": "CPCB Certification (Category IV Compostable Plastics)",
+          "description": "Authorized under India's Plastic Waste Management (PWM) Rules Category IV with mandatory certificate markings and QR-code traceability.",
+          "issuedBy": {
+            "@type": "Organization",
+            "name": "Central Pollution Control Board (CPCB), India"
+          }
+        },
+        {
+          "@type": "Certification",
+          "name": "CIPET Accredited Testing",
+          "description": "Technical verification confirming compostable materials comply with IS/ISO 17088 specifications.",
+          "issuedBy": {
+            "@type": "Organization",
+            "name": "Central Institute of Petrochemicals Engineering & Technology (CIPET)"
+          }
+        },
+        {
+          "@type": "Certification",
+          "name": "IS/ISO 17088 Compostability Standard",
+          "description": "Indian and international specification verifying biodegradation, disintegration, and ecotoxicity compliance."
+        },
+        {
+          "@type": "Certification",
+          "name": "EN 13432 & ASTM D6400 Compostability Standards",
+          "description": "European (EN 13432) and US (ASTM D6400) industrial compostability compliance standards."
+        },
+        {
+          "@type": "Certification",
+          "name": "FSSAI Food-Contact-Safe Packaging Compliance",
+          "description": "Applicable to food- and beverage-contact compostable packaging items."
+        }
+      ],
+      "knowsAbout": [
+        "Compostable Packaging Manufacturing",
+        "Biodegradable Plastic Bags",
+        "Cornstarch, PLA, and PBAT Biopolymers",
+        "Sugarcane Bagasse Tableware",
+        "CPCB Plastic Waste Management Rules Category IV",
+        "IS/ISO 17088",
+        "EN 13432",
+        "ASTM D6400",
+        "EPR Compliance",
+        "Custom Flexographic Logo Printing",
+        "OEM and Private-Label Compostable Packaging",
+        "B2B Sustainable Packaging Supply"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "@id": "https://www.sakrt.in/#catalog",
+        "name": "SAKRT Certified Compostable Packaging Catalog",
+        "url": "https://www.sakrt.in/compostable-product/",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "Service",
+              "name": "Compostable Carry Bags (D-Cut, W-Cut, U-Cut & Loop Handle)",
+              "url": "https://www.sakrt.in/compostable-product/carry-bag/",
+              "serviceType": "Wholesale Compostable Carry Bag Manufacturing",
+              "provider": { "@id": "https://www.sakrt.in/#organization" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "Service",
+              "name": "Compostable Grocery Bags",
+              "url": "https://www.sakrt.in/compostable-product/grocery-bag/",
+              "serviceType": "Wholesale Compostable Grocery Bag Manufacturing",
+              "provider": { "@id": "https://www.sakrt.in/#organization" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "Service",
+              "name": "Compostable Courier Bags & E-Commerce Mailers",
+              "url": "https://www.sakrt.in/compostable-product/courier-bags/",
+              "serviceType": "Wholesale Compostable Mailer Manufacturing",
+              "provider": { "@id": "https://www.sakrt.in/#organization" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "Service",
+              "name": "Compostable Garment Bags",
+              "url": "https://www.sakrt.in/compostable-product/garment-bags/",
+              "serviceType": "Wholesale Compostable Apparel Packaging Manufacturing",
+              "provider": { "@id": "https://www.sakrt.in/#organization" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+              "@type": "Service",
+              "name": "Compostable Packaging Pouches",
+              "url": "https://www.sakrt.in/compostable-product/packaging-pouches/",
+              "serviceType": "Wholesale Food-Contact Compostable Pouch Manufacturing",
+              "provider": { "@id": "https://www.sakrt.in/#organization" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "item": {
+              "@type": "Service",
+              "name": "Biodegradable Garbage Bags & Waste Liners",
+              "url": "https://www.sakrt.in/compostable-product/garbage-bag/",
+              "serviceType": "Wholesale Compostable Garbage Liner Manufacturing",
+              "provider": { "@id": "https://www.sakrt.in/#organization" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "item": {
+              "@type": "Service",
+              "name": "Compostable Food Container Boxes",
+              "url": "https://www.sakrt.in/compostable-product/food-container-box/",
+              "serviceType": "Wholesale Compostable Food Container Supply",
+              "provider": { "@id": "https://www.sakrt.in/#organization" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "item": {
+              "@type": "Service",
+              "name": "Eco-Friendly Disposable Compostable Bowls",
+              "url": "https://www.sakrt.in/compostable-product/bowls/",
+              "serviceType": "Wholesale Compostable Bowl Supply",
+              "provider": { "@id": "https://www.sakrt.in/#organization" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "item": {
+              "@type": "Service",
+              "name": "Biodegradable PLA Water Bottles",
+              "url": "https://www.sakrt.in/compostable-product/biodegradable-water-bottles/",
+              "serviceType": "Wholesale Biodegradable PLA Bottle Manufacturing",
+              "provider": { "@id": "https://www.sakrt.in/#organization" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "item": {
+              "@type": "Service",
+              "name": "Compostable Preforms for Water Bottles",
+              "url": "https://www.sakrt.in/compostable-product/preform-for-water-bottles/",
+              "serviceType": "Wholesale PLA Bottle Preform Manufacturing",
+              "provider": { "@id": "https://www.sakrt.in/#organization" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 11,
+            "item": {
+              "@type": "Service",
+              "name": "Biodegradable Nursery Grow Bags",
+              "url": "https://www.sakrt.in/compostable-product/nursery-bag/",
+              "serviceType": "Wholesale Agricultural Nursery Bag Manufacturing",
+              "provider": { "@id": "https://www.sakrt.in/#organization" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.sakrt.in/#website",
+      "url": "https://www.sakrt.in/",
+      "name": "SAKRT",
+      "description": "Order CPCB-certified biodegradable plastic bags, carry bags, bio-films & cutlery directly from SAKRT, Mangaluru. Factory-direct B2B bulk supply across India.",
+      "publisher": {
+        "@id": "https://www.sakrt.in/#organization"
+      },
+      "inLanguage": "en-IN"
     },
     {
       "@type": "WebPage",
       "@id": "https://www.sakrt.in/#webpage",
       "url": "https://www.sakrt.in/",
-      "name": "Mangalore compostable bags manufacturer | SAKRT",
-      "description": "CPCB-certified compostable products including carry bags, bio-films, and cutlery engineered from 100% eco-friendly, renewable materials.",
+      "name": "SAKRT: Biodegradable plastic bags manufacturer in Mangalore, India",
+      "description": "Order CPCB-certified biodegradable plastic bags, carry bags, bio-films & cutlery directly from SAKRT, Mangaluru. Factory-direct B2B bulk supply across India.",
+      "isPartOf": {
+        "@id": "https://www.sakrt.in/#website"
+      },
       "about": {
         "@id": "https://www.sakrt.in/#organization"
-      }
+      },
+      "mainEntity": {
+        "@id": "https://www.sakrt.in/#organization"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://www.sakrt.in/#logo"
+      },
+      "dateModified": "2026-12-18",
+      "inLanguage": "en-IN",
+      "significantLink": [
+        "https://www.sakrt.in/about/",
+        "https://www.sakrt.in/our-certifications/",
+        "https://www.sakrt.in/media/",
+        "https://www.sakrt.in/compostable-product/",
+        "https://www.sakrt.in/contact-us/",
+        "https://www.sakrt.in/blog/compostable-plastics/certified-compostable-packaging-options/",
+        "https://www.sakrt.in/blog/compostable-plastics/the-life-cycle-of-eco-friendly-bio-plastic-bags/",
+        "https://www.sakrt.in/blog/compostable-plastics/wholesale-carry-bags-sakrt/"
+      ]
     }
   ]
 };
